@@ -1,0 +1,72 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+
+{% block title %}Administración{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'index.css' %}?v=20261112-tabla">
+{% endblock %}
+
+{% block content %}
+<section class="ContenedorAdmin">
+    <h1 id="Titulo">Administración de consultas</h1>
+    <p class="TextoAdmin">Desde aquí puedes revisar las consultas de los clientes de National Geographic.</p>
+
+    <div class="TablaScroll">
+        <table>
+            <thead>
+                <tr>
+                    <th>Título</th>
+                    <th>Usuario</th>
+                    <th>Fecha</th>
+                    <th>Estado</th>
+                    <th>Prioridad</th>
+                    <th>Categoría</th>
+                    <th>Documental</th>
+                    <th>Acciones</th>
+                </tr>
+            </thead>
+
+            <tbody>
+                {% for pregunta in Preguntas %}
+                <tr>
+                    <td>{{ pregunta.Titulo }}</td>
+                    <td>{{ pregunta.Usuario.usuario }}<br><small>{{ pregunta.Usuario.get_perfil_display }}</small></td>
+                    <td>{{ pregunta.Fecha_creacion|date:"d/m/Y H:i" }}</td>
+                    <td>{{ pregunta.get_Estado_display }}</td>
+                    <td>{{ pregunta.get_Prioridad_display }}</td>
+                    <td>{{ pregunta.get_Categoria_display }}</td>
+                    <td>
+                        {% if pregunta.Documental %}
+                        <a href="{% url 'documental_detalle' pregunta.Documental.id %}">{{ pregunta.Documental.titulo }}</a>
+                        {% else %}—{% endif %}
+                    </td>
+                    <td>
+                        <div class="Acciones">
+                            <a class="btnAccion" href="{% url 'respuestas' user.id pregunta.idPregunta %}">
+                                Ver conversación
+                            </a>
+
+                            {% if user.admin %}
+                            <a class="btnAccion" href="{% url 'modificar_pregunta' pregunta.idPregunta %}">
+                                Editar
+                            </a>
+
+                            <form method="post" action="{% url 'borrar_pregunta' user.id pregunta.idPregunta %}">
+                                {% csrf_token %}
+                                <button type="submit" class="btnEliminar">Eliminar</button>
+                            </form>
+                            {% endif %}
+                        </div>
+                    </td>
+                </tr>
+                {% empty %}
+                <tr>
+                    <td colspan="8">Todavía no hay consultas registradas.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+{% endblock %}

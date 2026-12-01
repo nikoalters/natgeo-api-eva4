@@ -1,0 +1,96 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+
+{% block title %}{{ documental.titulo }}{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'documentales.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="Catalogo">
+    <p><a href="{% url 'documentales_lista' %}"><i class="fas fa-arrow-left"></i> Volver al catálogo</a></p>
+
+    <div class="Ficha">
+        <div class="Portada Grande">
+            {% if documental.imagen %}
+            <img src="{{ documental.imagen.url }}" alt="{{ documental.titulo }}">
+            {% else %}
+            <i class="fas {{ documental.icono }}"></i>
+            {% endif %}
+        </div>
+
+        <div class="FichaTexto">
+            <h1 class="TituloNG"><span class="MarcoNG"></span> {{ documental.titulo }}</h1>
+            <p><strong>Tema:</strong> {{ documental.get_tema_display }}</p>
+            <p><strong>Año:</strong> {{ documental.anio }}</p>
+            <p><strong>Clasificación:</strong> {{ documental.clasificacion }}</p>
+            <p><strong>Duración:</strong> {{ documental.duracion }} minutos</p>
+            <p><strong>Disponibilidad:</strong>
+                <span class="Disponibilidad {{ documental.disponibilidad }}">{{ documental.get_disponibilidad_display }}</span></p>
+            <p><strong>Sinopsis:</strong> {{ documental.sinopsis }}</p>
+            <p><strong>Valoración:</strong>
+                {% if promedio %}{{ promedio|floatformat:1 }} / 5 ({{ resenas|length }} reseñas){% else %}Sin reseñas todavía{% endif %}</p>
+
+            <!-- Integración: crear una consulta en el call center sobre este documental -->
+            {% if user.is_authenticated %}
+                {% if not user.admin and not user.tecnico %}
+                <a class="BtnNG" href="{% url 'inicio' user.id %}?documental={{ documental.id }}">
+                    <i class="fas fa-headset"></i> Consultar sobre este documental
+                </a>
+                {% endif %}
+                {% if user.admin %}
+                <a class="BtnNG Secundario" href="{% url 'documental_editar' documental.id %}">Editar</a>
+                <form method="post" action="{% url 'documental_eliminar' documental.id %}" class="EnLinea"
+                      onsubmit="return confirm('¿Eliminar {{ documental.titulo }}? Las consultas se conservan.');">
+                    {% csrf_token %}
+                    <button type="submit" class="BtnEliminar">Eliminar</button>
+                </form>
+                {% endif %}
+            {% else %}
+            <a class="BtnNG" href="{% url 'Login' %}"><i class="fas fa-sign-in-alt"></i> Ingresa para hacer una consulta</a>
+            {% endif %}
+        </div>
+    </div>
+
+    <!-- Historial de consultas relacionadas con este documental -->
+    {% if user.is_authenticated %}
+    <div class="Bloque">
+        <h2>{% if user.admin or user.tecnico %}Consultas sobre este documental{% else %}Tus consultas sobre este documental{% endif %}</h2>
+        {% for consulta in consultas %}
+        <p class="Consulta">
+            <a href="{% url 'respuestas' user.id consulta.idPregunta %}">{{ consulta.Titulo }}</a>
+            — {{ consulta.Fecha_creacion|date:"d/m/Y H:i" }}
+            · {{ consulta.get_Estado_display }} · {{ consulta.get_Categoria_display }}
+            {% if user.admin or user.tecnico %}· {{ consulta.Usuario.usuario }}{% endif %}
+        </p>
+        {% empty %}
+        <p>No hay consultas registradas sobre este documental.</p>
+        {% endfor %}
+    </div>
+    {% endif %}
+
+    <!-- Reseñas de usuarios -->
+    <div class="Bloque">
+        <h2>Reseñas de exploradores</h2>
+        {% if user.is_authenticated %}
+        <form method="post" class="FormResena">
+            {% csrf_token %}
+            {{ form.as_p }}
+            <button type="submit" class="BtnNG">Publicar reseña</button>
+        </form>
+        {% endif %}
+
+        {% for resena in resenas %}
+        <div class="Resena">
+            <strong>{{ resena.usuario.usuario }}</strong> · {{ resena.puntuacion }} / 5
+            · Destaca: {{ resena.get_destacado_display }}
+            <p>{{ resena.comentario }}</p>
+            <small>{{ resena.fecha|date:"d/m/Y H:i" }}</small>
+        </div>
+        {% empty %}
+        <p>Aún no hay reseñas. ¡Sé el primero en compartir lo que aprendiste!</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

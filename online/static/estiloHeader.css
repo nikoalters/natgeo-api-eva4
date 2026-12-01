@@ -1,0 +1,385 @@
+@import url('https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Heebo:wght@100;200;300;400;500;600;700;800;900&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+/* Paleta National Geographic: se usa en todos los archivos CSS del proyecto */
+:root {
+    --ng-amarillo: #FFCE00;
+    --ng-amarillo-oscuro: #E6B800;
+    --ng-negro: #111111;
+    --ng-texto: #1d1d1d;
+    --ng-gris: #5f5f5f;
+    --ng-borde: #d9d9d4;
+    --ng-fondo: #f6f5f1;
+    --ng-sombra: 0 2px 10px rgba(0, 0, 0, 0.10);
+}
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    min-height: 100vh;
+    background-color: var(--ng-fondo);
+    color: var(--ng-texto);
+    font-family: "DM Sans", "Poppins", sans-serif;
+    display: flex;
+    flex-direction: column;
+}
+
+/* Imágenes y campos nunca más anchos que la pantalla */
+img, input, select, textarea {
+    max-width: 100%;
+}
+
+main {
+    display: flow-root;
+    flex: 1 0 auto;
+    width: 100%;
+}
+
+.MainNav {
+    min-height: 60px;
+    width: 100%;
+    background: var(--ng-negro);
+    border-bottom: 4px solid var(--ng-amarillo);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    color: white;
+    font-family: 'Poppins', sans-serif;
+    padding: 0 20px;
+    box-shadow: 0 2px 10px rgba(0,0,0,0.1);
+    position: sticky;
+    top: 0;
+    z-index: 1000;
+}
+
+#logo {
+    margin-right: 30px;
+    text-decoration: none;
+    color: white;
+    font-weight: 700;
+    font-size: 1.2em;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+}
+
+#logo:hover {
+    color: #f8f9fa;
+}
+
+#NavbarIzq {
+    display: flex;
+    align-items: center;
+}
+
+#NavbarIzq ul {
+    display: flex;
+    list-style: none;
+    gap: 20px;
+}
+
+#NavbarIzq ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+}
+
+#NavbarIzq ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f8f9fa;
+}
+
+#NavbarDer {
+    display: flex;
+    align-items: center;
+}
+
+#NavbarDer ul {
+    display: flex;
+    list-style: none;
+    gap: 15px;
+    align-items: center;
+}
+
+#NavbarDer ul li a {
+    color: white;
+    text-decoration: none;
+    padding: 8px 12px;
+    border-radius: 4px;
+    transition: all 0.3s ease;
+    font-size: 0.9em;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+}
+
+#NavbarDer ul li a:hover {
+    background-color: rgba(255, 255, 255, 0.1);
+    color: #f8f9fa;
+}
+
+#NavbarIzq ul li a:hover,
+#NavbarDer ul li a:hover {
+    color: var(--ng-amarillo);
+}
+
+/* Responsive: en pantallas angostas la barra pasa a varias líneas */
+@media (max-width: 900px) {
+    .MainNav {
+        flex-wrap: wrap;
+        padding: 8px 10px;
+        gap: 6px;
+        position: static;
+    }
+
+    #NavbarIzq, #NavbarDer {
+        flex-wrap: wrap;
+    }
+
+    #NavbarIzq ul, #NavbarDer ul {
+        flex-wrap: wrap;
+        gap: 4px;
+    }
+
+    #NavbarIzq ul li a, #NavbarDer ul li a {
+        padding: 6px 8px;
+    }
+
+    #logo {
+        font-size: 1em;
+        margin-right: 10px;
+    }
+}
+
+/* INICIO CSS INDEX (portada) */
+
+/* Banner: ilustración a la izquierda y texto a la derecha.
+   Con flex-wrap, en pantallas angostas el texto pasa debajo. */
+.Banner {
+    width: 100%;
+    background-color: var(--ng-negro);
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+    padding: 50px 20px 90px;
+    --mask:
+        radial-gradient(51.61px at 50% calc(100% - 72.00px), #000 99%, #0000 101%) calc(50% - 60px) 0/120px 100%,
+        radial-gradient(51.61px at 50% calc(100% + 42.00px), #0000 99%, #000 101%) 50% calc(100% - 30px)/120px 100% repeat-x;
+    -webkit-mask: var(--mask);
+    mask: var(--mask);
+}
+
+.contLeft {
+    background-image: url('./img/portada-exploracion.svg');
+    width: 100%;
+    max-width: 540px;
+    aspect-ratio: 3 / 2;
+    background-size: cover;
+    background-position: center;
+    border: 6px solid var(--ng-amarillo);
+}
+
+.contRight {
+    flex: 1 1 340px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.contRight h1 {
+    font-family: 'Heebo', sans-serif;
+    font-size: clamp(32px, 5vw, 50px);
+    line-height: 1.15;
+    color: white;
+}
+
+.contRight p {
+    font-family: 'Poppins', sans-serif;
+    margin-top: 20px;
+    color: #e8e6df;
+    font-size: 1.05em;
+    line-height: 1.6;
+}
+
+.contBtn {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    margin-top: 30px;
+}
+
+#btnIngresar {
+    font-family: "DM Sans", sans-serif;
+    cursor: pointer;
+    background-color: var(--ng-amarillo);
+    border: none;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.25);
+    border-radius: 4px;
+    font-weight: bold;
+    color: var(--ng-negro);
+    width: 200px;
+    height: 42px;
+    transition: all 0.3s ease-in-out;
+    font-size: 1em;
+}
+
+#btnIngresar:hover {
+    background-color: var(--ng-amarillo-oscuro);
+    transform: translateY(-2px);
+}
+
+.mainCard {
+    margin: 50px auto;
+    width: 100%;
+    max-width: 1200px;
+    padding: 0 20px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: center;
+    gap: 40px;
+}
+
+.iCard {
+    width: 100%;
+    max-width: 420px;
+    aspect-ratio: 1 / 1;
+    background-image: url('./img/portada-oceano.svg');
+    background-size: cover;
+    background-position: center;
+}
+
+.dCard {
+    flex: 1 1 320px;
+    max-width: 600px;
+    text-align: center;
+}
+
+.dCard h1 {
+    font-weight: bold;
+    font-size: clamp(30px, 4vw, 42px);
+    color: var(--ng-texto);
+    font-family: 'Heebo', sans-serif;
+}
+
+.dCard p {
+    margin-top: 25px;
+    font-size: clamp(18px, 2vw, 22px);
+    font-family: 'Heebo', sans-serif;
+    line-height: 1.6;
+    color: #333;
+}
+
+.dCard a {
+    color: var(--ng-negro);
+    background: var(--ng-amarillo);
+    padding: 0 6px;
+    text-decoration: none;
+}
+
+.finalBody {
+    width: 100%;
+    background-color: white;
+    border-top: 4px solid var(--ng-amarillo);
+    text-align: center;
+    font-family: 'Heebo', sans-serif;
+    padding: 30px 20px 40px;
+}
+
+.finalBody h1 {
+    color: var(--ng-texto);
+    font-size: clamp(30px, 4vw, 42px);
+}
+
+.finalBody p {
+    margin-top: 20px;
+    font-size: 19px;
+    color: #555;
+}
+
+.finalBody .contBtn {
+    margin-top: 30px;
+}
+
+.site-footer {
+    /* El pie va al final de la página (no fijo) para no tapar el contenido */
+    margin: 30px auto 24px;
+    width: min(92%, 1320px);
+    padding: 16px clamp(22px, 4vw, 40px);
+    color: #f4f7fb;
+    background: var(--ng-negro);
+    border: 1px solid rgba(255, 255, 255, 0.12);
+    border-top: 4px solid var(--ng-amarillo);
+    border-radius: 14px;
+    box-shadow: 0 12px 32px rgba(13, 24, 45, 0.32);
+}
+
+.footer-content {
+    display: grid;
+    grid-template-columns: minmax(140px, 0.75fr) minmax(280px, 1.5fr) minmax(240px, 1.1fr);
+    align-items: center;
+    gap: 24px;
+    font-family: "Poppins", sans-serif;
+}
+
+.footer-section h2 {
+    margin: 0 0 6px;
+    color: var(--ng-amarillo);
+    font-size: 12px;
+    font-weight: 700;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+    text-transform: uppercase;
+}
+
+.footer-section p,
+.footer-copyright {
+    margin: 0;
+    color: #f4f7fb;
+    font-size: 12px;
+    line-height: 1.6;
+    overflow-wrap: anywhere;
+}
+
+.footer-copyright {
+    padding-left: 24px;
+    color: #c5d1e1;
+    border-left: 1px solid rgba(255, 255, 255, 0.2);
+    font-size: 11px;
+    text-align: left;
+}
+
+@media (max-width: 900px) {
+    .site-footer {
+        margin-bottom: 14px;
+        width: calc(100% - 28px);
+        padding: 14px 18px;
+        border-radius: 12px;
+    }
+
+    .footer-content {
+        grid-template-columns: minmax(100px, 0.7fr) minmax(0, 1.3fr);
+        gap: 12px 20px;
+    }
+
+    .footer-section p,
+    .footer-copyright {
+        font-size: 12px;
+    }
+
+    .footer-copyright {
+        grid-column: 1 / -1;
+        padding: 8px 0 0;
+        border-left: 0;
+        border-top: 1px solid rgba(255, 255, 255, 0.16);
+    }
+}

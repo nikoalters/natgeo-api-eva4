@@ -1,0 +1,59 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+
+{% block title %}Documentales National Geographic{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'documentales.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="Catalogo">
+    <h1 class="TituloNG"><span class="MarcoNG"></span> Documentales de ciencia, naturaleza y exploración</h1>
+
+    <!-- Búsqueda y filtros (GET) -->
+    <form method="get" class="Filtros">
+        <input type="text" name="q" value="{{ buscar }}" placeholder="Buscar por título o sinopsis...">
+        <select name="tema">
+            <option value="">Todos los temas</option>
+            {% for valor, texto in temas %}
+            <option value="{{ valor }}" {% if valor == tema %}selected{% endif %}>{{ texto }}</option>
+            {% endfor %}
+        </select>
+        <select name="disponibilidad">
+            <option value="">Toda disponibilidad</option>
+            {% for valor, texto in disponibilidades %}
+            <option value="{{ valor }}" {% if valor == disponibilidad %}selected{% endif %}>{{ texto }}</option>
+            {% endfor %}
+        </select>
+        <button type="submit"><i class="fas fa-search"></i> Buscar</button>
+        <a href="{% url 'documentales_lista' %}">Limpiar</a>
+    </form>
+
+    {% if user.admin %}
+    <p><a class="BtnNG" href="{% url 'documental_agregar' %}"><i class="fas fa-plus"></i> Agregar documental</a></p>
+    {% endif %}
+
+    <div class="Tarjetas">
+        {% for doc in documentales %}
+        <article class="Tarjeta">
+            <div class="Portada">
+                {% if doc.imagen %}
+                <img src="{{ doc.imagen.url }}" alt="{{ doc.titulo }}">
+                {% else %}
+                <i class="fas {{ doc.icono }}"></i>
+                {% endif %}
+            </div>
+            <div class="TarjetaTexto">
+                <h2>{{ doc.titulo }}</h2>
+                <p>{{ doc.get_tema_display }} · {{ doc.anio }} · {{ doc.clasificacion }}</p>
+                <span class="Disponibilidad {{ doc.disponibilidad }}">{{ doc.get_disponibilidad_display }}</span>
+                <a class="BtnNG" href="{% url 'documental_detalle' doc.id %}">Ver ficha</a>
+            </div>
+        </article>
+        {% empty %}
+        <p>No se encontraron documentales con esos filtros.</p>
+        {% endfor %}
+    </div>
+</section>
+{% endblock %}

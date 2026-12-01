@@ -1,0 +1,150 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+#Titulo {
+    font-family: 'Heebo', sans-serif;
+    color: var(--ng-texto);
+    text-align: center;
+}
+
+.Container {
+    margin: 0 auto;
+    max-width: 1000px;
+    margin-top: 25px;
+}
+
+/* Contenedor de la página con margen a los lados */
+.ContenedorAdmin {
+    max-width: 1300px;
+    margin: 30px auto 0;
+    padding: 0 20px;
+}
+
+.TextoAdmin {
+    text-align: center;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    margin: 8px 0 20px;
+}
+
+/* Si la pantalla es angosta, solo la tabla se desplaza hacia el lado */
+.TablaScroll {
+    overflow-x: auto;
+    padding: 5px;
+}
+
+/* Ancho mínimo: en celular la tabla se desplaza en vez de aplastar las filas */
+.TablaScroll table {
+    min-width: 980px;
+}
+
+table {
+    border-collapse: collapse;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    font-family: 'Heebo', sans-serif;
+    font-size: 16px;
+    box-shadow: var(--ng-sombra);
+}
+
+table * {
+    position: relative;
+}
+
+table td,
+table th {
+    padding: 12px 14px;
+}
+
+/* Botones de la columna Acciones, separados entre sí */
+.Acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+}
+
+.Acciones form {
+    margin: 0;
+}
+
+.btnAccion,
+.btnEliminar {
+    display: inline-block;
+    padding: 6px 12px;
+    border-radius: 4px;
+    font-family: 'Heebo', sans-serif;
+    font-size: 15px;
+    text-decoration: none;
+    white-space: nowrap;
+    cursor: pointer;
+}
+
+.btnAccion {
+    color: var(--ng-negro);
+    border: 1px solid var(--ng-negro);
+}
+
+.btnAccion:hover {
+    background-color: var(--ng-amarillo);
+    color: var(--ng-negro);
+}
+
+.btnEliminar {
+    color: white;
+    background-color: #ff6b6b;
+    border: 1px solid #ff6b6b;
+}
+
+.btnEliminar:hover {
+    background-color: #e05555;
+}
+
+table thead tr {
+    height: 60px;
+    background: var(--ng-negro);
+    border-bottom: 4px solid var(--ng-amarillo);
+    font-size: 16px;
+    color: white;
+}
+
+table tbody tr {
+    height: 48px;
+    border-bottom: 1px solid var(--ng-borde);
+}
+
+table tbody tr:last-child {
+    border: none;
+}
+
+table td,
+table th {
+    text-align: left;
+}
+
+table td.l,
+table th.l {
+    text-align: right;
+}
+
+table td.c,
+table th.c {
+    text-align: center;
+}
+
+table td.r,
+table th.r {
+    text-align: center;
+}
+blockquote {
+    color: white;
+    text-align: center;
+}
+
+#ModifTable th a{
+    text-decoration: none;
+    color: var(--ng-negro);
+}

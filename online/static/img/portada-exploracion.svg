@@ -1,0 +1,30 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 600 400" role="img" aria-label="Montañas al atardecer">
+  <!-- Ilustración propia del proyecto: montañas, sol y escalador -->
+  <defs>
+    <linearGradient id="cielo" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#1b2a3a"/>
+      <stop offset="0.6" stop-color="#c9793a"/>
+      <stop offset="1" stop-color="#f2c35b"/>
+    </linearGradient>
+  </defs>
+  <rect width="600" height="400" fill="url(#cielo)"/>
+  <circle cx="420" cy="215" r="70" fill="#FFCE00"/>
+  <circle cx="120" cy="60" r="2" fill="#fff"/>
+  <circle cx="210" cy="35" r="1.5" fill="#fff"/>
+  <circle cx="520" cy="50" r="2" fill="#fff"/>
+  <circle cx="330" cy="80" r="1.5" fill="#fff"/>
+  <path d="M0 300 L120 170 L190 240 L300 110 L400 230 L470 170 L600 290 V400 H0Z" fill="#3b3f3a"/>
+  <path d="M300 110 L330 145 L312 140 L300 155 L288 138 L270 145Z" fill="#f4f1e8"/>
+  <path d="M120 170 L140 192 L120 186 L104 196Z" fill="#f4f1e8"/>
+  <path d="M0 330 L90 260 L170 310 L260 240 L360 320 L450 260 L600 340 V400 H0Z" fill="#232622"/>
+  <path d="M0 370 Q150 340 300 365 T600 360 V400 H0Z" fill="#111"/>
+  <!-- Escalador en la cima -->
+  <g fill="#111">
+    <circle cx="300" cy="96" r="5"/>
+    <path d="M296 101 h8 l2 14 h-12Z"/>
+    <path d="M294 115 l-4 10 h3 l4 -8Z M306 115 l4 10 h-3 l-4 -8Z"/>
+    <path d="M304 103 l10 -10 2 2 -10 11Z"/>
+  </g>
+  <rect x="314" y="80" width="2" height="16" fill="#111"/>
+  <path d="M316 80 h14 l-4 5 4 5 h-14Z" fill="#FFCE00"/>
+</svg>

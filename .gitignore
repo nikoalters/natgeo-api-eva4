@@ -1,0 +1,17 @@
+# Entorno virtual y archivos de Python
+venv/
+.venv/
+__pycache__/
+*.pyc
+
+# Base de datos local y archivos generados
+db.sqlite3
+staticfiles/
+media/
+
+# Variables de entorno / secretos
+.env
+
+# Editores
+.vscode/
+.idea/

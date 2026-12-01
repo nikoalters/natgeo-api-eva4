@@ -1,0 +1,19 @@
+/* Página de suscripción y pagos con Webpay (tema National Geographic) */
+.Planes { display: flex; flex-wrap: wrap; gap: 20px; margin: 20px 0; }
+.Plan {
+    flex: 1 1 260px; max-width: 340px; padding: 22px; border-radius: 10px;
+    background: #111; color: #fff; border-top: 6px solid #FFCE00;
+}
+.Plan h2 { margin: 0 0 8px; font-size: 1.2em; }
+.Plan .Precio { font-size: 2em; font-weight: 700; color: #FFCE00; margin: 6px 0; }
+.EstadoSuscripcion { padding: 12px 16px; border-radius: 8px; background: #f1efe7; }
+.EstadoSuscripcion.activa { background: #d4edda; color: #155724; }
+.EstadoSuscripcion.error { background: #f8d7da; color: #721c24; }
+.NotaPrueba { font-size: 0.9em; background: #fff8d6; padding: 10px 14px; border-radius: 8px; }
+.TablaPagos { width: 100%; border-collapse: collapse; margin-top: 10px; }
+.TablaPagos th, .TablaPagos td { text-align: left; padding: 8px 10px; border-bottom: 1px solid #ddd; }
+.EstadoPago { padding: 2px 8px; border-radius: 4px; font-size: 0.85em; background: #eee; }
+.EstadoPago.autorizado { background: #d4edda; color: #155724; }
+.EstadoPago.rechazado, .EstadoPago.error { background: #f8d7da; color: #721c24; }
+.EstadoPago.anulado { background: #e2e3e5; color: #383d41; }
+.EstadoPago.pendiente { background: #fff3cd; color: #856404; }

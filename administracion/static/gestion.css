@@ -1,0 +1,90 @@
+.Container {
+    margin: 0 auto;
+    max-width: 1200px;
+    margin-top: 25px;
+    /* En pantallas angostas solo la tabla se desplaza hacia el lado */
+    overflow-x: auto;
+    padding: 5px 16px;
+}
+
+#Titulo {
+    font-family: 'Heebo', sans-serif;
+    color: var(--ng-texto);
+    text-align: center;
+}
+
+
+#btnModif{
+    border: none;
+    background-color: transparent;
+    cursor: pointer;
+    color: var(--ng-negro);
+}
+
+table {
+    border-collapse: collapse;
+    background: white;
+    border-radius: 6px;
+    overflow: hidden;
+    max-width: 1200px;
+    width: 100%;
+    margin: 0 auto;
+    position: relative;
+    font-family: 'Heebo', sans-serif;
+    box-shadow: var(--ng-sombra);
+}
+
+table * {
+    position: relative;
+}
+
+table td,
+table th {
+    padding-left: 8px;
+}
+
+table thead tr {
+    height: 60px;
+    background: var(--ng-negro);
+    border-bottom: 4px solid var(--ng-amarillo);
+    font-size: 16px;
+    color: white;
+}
+
+table tbody tr {
+    height: 48px;
+    border-bottom: 1px solid var(--ng-borde);
+}
+
+table tbody tr:last-child {
+    border: none;
+}
+
+table td,
+table th {
+    text-align: left;
+}
+
+table td.l,
+table th.l {
+    text-align: right;
+}
+
+table td.c,
+table th.c {
+    text-align: center;
+}
+
+table td.r,
+table th.r {
+    text-align: center;
+}
+blockquote {
+    color: white;
+    text-align: center;
+}
+
+#ModifTable th a{
+    text-decoration: none;
+    color: var(--ng-negro);
+}

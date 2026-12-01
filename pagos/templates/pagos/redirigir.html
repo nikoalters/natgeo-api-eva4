@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Redirigiendo a Webpay...</title>
+</head>
+<body style="font-family: sans-serif; text-align: center; padding-top: 60px;">
+    <p>Redirigiendo al formulario de pago de Webpay...</p>
+    <!-- Webpay Plus exige enviar el token con un formulario POST en el campo token_ws -->
+    <form id="FormWebpay" method="post" action="{{ url }}">
+        <input type="hidden" name="token_ws" value="{{ token }}">
+        <noscript><button type="submit">Continuar a Webpay</button></noscript>
+    </form>
+    <script>document.getElementById('FormWebpay').submit();</script>
+</body>
+</html>

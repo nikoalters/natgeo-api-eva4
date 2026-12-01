@@ -1,0 +1,25 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+
+{% block title %}Mi perfil{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'inicio.css' %}">
+{% endblock %}
+
+{% block content %}
+<div class="MainTodo">
+    <div class="MainPreguntar">
+        <div class="InsPreguntas">
+            <h2>Mi perfil National Geographic</h2>
+            <p>Tu perfil ayuda a nuestros agentes a darte respuestas adecuadas
+               y nos permite recomendarte documentales de tu tema favorito.</p>
+            <form method="post">
+                {% csrf_token %}
+                {{ form.as_p }}
+                <input type="submit" value="Guardar perfil">
+            </form>
+        </div>
+    </div>
+</div>
+{% endblock %}

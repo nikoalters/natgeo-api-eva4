@@ -1,0 +1,81 @@
+/* Formulario del administrador para modificar una consulta.
+   Usa el mismo estilo que el formulario de nueva consulta (inicio.css). */
+.MainTodo {
+    width: 100%;
+    padding: 0 16px;
+    display: flex;
+    justify-content: center;
+}
+
+.MainPreguntar {
+    margin-top: 25px;
+    width: 100%;
+    max-width: 720px;
+    background: white;
+    border: 1px solid var(--ng-borde);
+    border-top: 5px solid var(--ng-amarillo);
+    box-shadow: var(--ng-sombra);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.InsPreguntas {
+    width: 100%;
+    color: var(--ng-texto);
+    font-family: "DM Sans", sans-serif;
+}
+
+.InsPreguntas label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.InsPreguntas input[type="text"],
+.InsPreguntas select,
+.InsPreguntas textarea {
+    width: 100%;
+    max-width: 560px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--ng-borde);
+    background: white;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.InsPreguntas textarea {
+    display: block;
+    height: 140px;
+    resize: vertical;
+}
+
+.InsPreguntas input[type="text"]:focus,
+.InsPreguntas select:focus,
+.InsPreguntas textarea:focus {
+    border-color: var(--ng-amarillo);
+    box-shadow: 0 0 0 3px rgba(255, 206, 0, 0.35);
+}
+
+.InsPreguntas input[type="submit"] {
+    display: block;
+    cursor: pointer;
+    width: 200px;
+    height: 40px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    font-weight: bold;
+    background-color: var(--ng-amarillo);
+    border: none;
+    color: var(--ng-negro);
+    margin-top: 18px;
+}
+
+#TituloMod {
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    color: var(--ng-texto);
+    margin-top: 25px;
+}

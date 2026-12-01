@@ -1,0 +1,48 @@
+{% extends "componentes/header.html" %}
+{% load static humanize_clp %}
+
+{% block title %}Resultado del pago{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'documentales.css' %}">
+<link rel="stylesheet" href="{% static 'pagos.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="Catalogo">
+    {% if pago and pago.estado == 'autorizado' %}
+        <h1 class="TituloNG"><span class="MarcoNG"></span> ¡Pago aprobado!</h1>
+        <p class="EstadoSuscripcion activa"><i class="fas fa-check-circle"></i>
+            Tu suscripción {{ pago.nombre_plan }} está activa hasta el {{ pago.vigente_hasta|date:"d-m-Y" }}.</p>
+    {% elif pago and pago.estado == 'anulado' %}
+        <h1 class="TituloNG"><span class="MarcoNG"></span> Pago anulado</h1>
+        <p class="EstadoSuscripcion">Cancelaste el pago en Webpay o se agotó el tiempo. No se hizo ningún cargo.</p>
+    {% elif pago %}
+        <h1 class="TituloNG"><span class="MarcoNG"></span> Pago rechazado</h1>
+        <p class="EstadoSuscripcion error">Transbank no autorizó la transacción. Puedes intentarlo nuevamente.</p>
+    {% else %}
+        <h1 class="TituloNG"><span class="MarcoNG"></span> No se encontró el pago</h1>
+        <p class="EstadoSuscripcion error">No pudimos identificar la transacción.</p>
+    {% endif %}
+
+    {% if pago %}
+    <table class="TablaPagos">
+        <tr><th>Orden de compra</th><td>{{ pago.orden_compra }}</td></tr>
+        <tr><th>Plan</th><td>{{ pago.nombre_plan }}</td></tr>
+        <tr><th>Monto</th><td>${{ pago.monto|clp }}</td></tr>
+        <tr><th>Estado</th><td><span class="EstadoPago {{ pago.estado }}">{{ pago.get_estado_display }}</span></td></tr>
+        {% if pago.codigo_autorizacion %}<tr><th>Código de autorización</th><td>{{ pago.codigo_autorizacion }}</td></tr>{% endif %}
+        {% if pago.ultimos_digitos %}<tr><th>Tarjeta</th><td>**** {{ pago.ultimos_digitos }}</td></tr>{% endif %}
+        <tr><th>Fecha</th><td>{{ pago.actualizado|date:"d-m-Y H:i" }}</td></tr>
+    </table>
+    {% endif %}
+
+    <p style="margin-top: 20px;">
+        {% if user.is_authenticated %}
+        <a class="BtnNG" href="{% url 'suscripcion' %}"><i class="fas fa-arrow-left"></i> Volver a mi suscripción</a>
+        {% else %}
+        <a class="BtnNG" href="{% url 'Login' %}"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
+        {% endif %}
+    </p>
+</section>
+{% endblock %}

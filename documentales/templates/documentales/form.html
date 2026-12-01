@@ -1,0 +1,20 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+
+{% block title %}{{ titulo }}{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'documentales.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="Catalogo">
+    <h1 class="TituloNG"><span class="MarcoNG"></span> {{ titulo }}</h1>
+    <form method="post" enctype="multipart/form-data" class="Bloque FormDocumental">
+        {% csrf_token %}
+        {{ form.as_p }}
+        <button type="submit" class="BtnNG">Guardar</button>
+        <a href="{% url 'documentales_lista' %}">Cancelar</a>
+    </form>
+</section>
+{% endblock %}

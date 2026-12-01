@@ -1,0 +1,94 @@
+{% extends "componentes/header.html" %}
+{% load static %}
+{% block links%}
+<link rel="stylesheet" href="{% static 'respuestas.css' %}?v=20261112-chat">
+{% endblock %}
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    {% block title %} Respuestas {% endblock %}
+</head>
+{% block content %}
+
+<body>
+    <div class="ContenedorChat">
+    <div class="MainRespuestas" id="FondoColores">
+        <div class="divRespuestas">
+            {% for Respuesta in Respuestas %}
+            {% if Respuesta.Usuario.id == user.id %}
+            <div class="dRespuestas">
+                <p>{{ Respuesta.Respuesta }}</p>
+                <div class="dHora"><h4>{{ Respuesta.FechaHora.time }}</h4></div>
+            </div>
+            {% else %}
+            <div class="dRespuestasOtro">
+                <h1>{{Respuesta.Usuario}}</h1>
+                <p>{{ Respuesta.Respuesta }}</p>
+                <div class="dHora"><h4>{{ Respuesta.FechaHora.time }}</h4></div>
+            </div>
+            {% endif %}
+            {% endfor %}
+        </div>
+        <form method="post">
+            <div class="TextArea">
+                {{form}}
+                <button id="btnSend" type="submit"><i class="fa-solid fa-paper-plane fa-xl"></i></button>
+            </div>
+            {% csrf_token %}
+        </form>
+    </div>
+    <div class="dDerecha">
+        <div class="divPregunta">
+            <h2 id="Titulopreg">Información</h2>
+            <hr>
+            <h2>Titulo: <a>{{Pregunta.Titulo}}</a></h2>
+            <h2>Usuario: <a>{{Pregunta.Usuario}}</a></h2>
+            <!-- Perfil del cliente: ayuda al agente a adaptar la respuesta -->
+            <h2>Perfil: <a>{{ Pregunta.Usuario.get_perfil_display }}{% if Pregunta.Usuario.tema_favorito %} · le interesa {{ Pregunta.Usuario.get_tema_favorito_display }}{% endif %}</a></h2>
+            <h2>Pregunta: <a>{{Pregunta.Pregunta}}</a></h2>
+            <h2>Estado: <a>{{Pregunta.get_Estado_display}}</a></h2>
+            <h2>Prioridad: <a>{{Pregunta.get_Prioridad_display}}</a></h2>
+            <h2>Categoría: <a>{{Pregunta.get_Categoria_display}}</a></h2>
+            <!-- Integración: volver a la ficha del documental desde el ticket -->
+            {% if Pregunta.Documental %}
+            <h2>Documental: <a class="LinkFicha" href="{% url 'documental_detalle' Pregunta.Documental.id %}">{{ Pregunta.Documental.titulo }} <i class="fas fa-external-link-alt"></i></a></h2>
+            {% else %}
+            <h2>Documental: <a>Consulta general</a></h2>
+            {% endif %}
+        </div>
+        <div class="divFondo"></div>
+        <div class="CambiarFondo">
+            <h2>Cambiar fondo de chat</h2>
+            <div id="btnFondo">
+                <button id="Arena" title="Arena" onclick="cambiarColor('#efe8d8')"></button>
+                <button id="Gris" title="Gris" onclick="cambiarColor('#323232')"></button>
+                <button id="Amarillo" title="Amarillo" onclick="cambiarColor('#fff1b3')"></button>
+            </div>
+        </div>
+    </div>
+    </div>
+</body>
+<script>
+    // Al abrir el chat, bajar hasta el último mensaje
+    const listaMensajes = document.querySelector('.divRespuestas');
+    listaMensajes.scrollTop = listaMensajes.scrollHeight;
+
+    document.getElementById('id_Respuesta').onkeydown = function (e) {
+        if(e.key == "Enter"){
+            document.getElementById('btnSend').click()
+        }
+    }
+</script>
+<script>
+    function cambiarColor(NuevoColor){
+        const elem = document.getElementById('FondoColores');
+        elem.style.backgroundColor = NuevoColor;
+    }
+</script>
+{% endblock %}
+
+</html>

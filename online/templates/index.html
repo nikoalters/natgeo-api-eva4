@@ -1,0 +1,51 @@
+{% extends "componentes/header.html" %}
+<!DOCTYPE html>
+{% load static %}
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <link rel="stylesheet" href="{% static 'estiloHeader.css' %}">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>{% block title %}Inicio{% endblock %}</title>
+</head>
+
+<body>
+    {% block content %}
+    {% if user.is_authenticated %}
+    {% if user.admin  or user.tecnico %}
+    <script>window.location.href = '/Administracion/';</script>
+    {% endif %}
+    <script>window.location.href = '/Inicio/{{ user.id }}';</script>
+    {% endif %}
+    <div class="Banner">
+        <div class="contLeft"></div>
+        <div class="contRight">
+            <h1>Centro de Atención National Geographic</h1>
+            <p>Resolvemos tus consultas sobre documentales de ciencia, naturaleza y exploración,
+                contenido educativo y acceso a nuestros servicios digitales.</p>
+            <div class="contBtn">
+                <button id="btnIngresar" onclick="window.location.href = '/Login/'">Ingresar</button>
+            </div>
+        </div>
+    </div>
+    <div class="mainCard">
+        <div class="iCard"></div>
+        <div class="dCard">
+            <h1>Explora y pregunta</h1>
+            <p>Revisa el <a href="{% url 'documentales_lista' %}">catálogo de documentales</a> y, desde la ficha de
+                cada título, crea una consulta para nuestros agentes.</p>
+        </div>
+    </div>
+    <div class="finalBody">
+        <h1>Comunícate con nosotros</h1>
+        <p>Escríbenos y nuestro equipo te ayudará a seguir explorando el planeta.</p>
+        <div class="contBtn" style="margin-top: 65px;">
+            <button id="btnIngresar" onclick="window.location.href = '/Login/'">Ingresar</button>
+        </div>
+    </div>
+    {% endblock %}
+</body>
+
+</html>

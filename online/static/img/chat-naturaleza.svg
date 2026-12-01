@@ -1,0 +1,24 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 500 250" preserveAspectRatio="xMidYMid slice" role="img" aria-label="Bosque y planeta">
+  <!-- Ilustración propia del proyecto: bosque, ciencia y exploración -->
+  <rect width="500" height="250" fill="#1d2420"/>
+  <circle cx="390" cy="70" r="38" fill="#FFCE00"/>
+  <ellipse cx="390" cy="70" rx="62" ry="12" fill="none" stroke="#f4f1e8" stroke-width="4" transform="rotate(-18 390 70)"/>
+  <circle cx="60" cy="40" r="2" fill="#fff"/>
+  <circle cx="150" cy="25" r="1.5" fill="#fff"/>
+  <circle cx="250" cy="55" r="2" fill="#fff"/>
+  <circle cx="470" cy="150" r="1.5" fill="#fff"/>
+  <path d="M0 200 Q120 160 250 190 T500 180 V250 H0Z" fill="#2f4a35"/>
+  <g fill="#3f6b45">
+    <path d="M60 210 l25 -80 25 80Z"/>
+    <path d="M100 215 l30 -100 30 100Z"/>
+    <path d="M150 212 l22 -70 22 70Z"/>
+    <path d="M300 215 l28 -90 28 90Z"/>
+    <path d="M340 218 l22 -65 22 65Z"/>
+  </g>
+  <g fill="#5f4a35">
+    <rect x="82" y="208" width="6" height="12"/>
+    <rect x="127" y="213" width="6" height="12"/>
+    <rect x="325" y="213" width="6" height="12"/>
+  </g>
+  <path d="M0 232 Q250 215 500 232 V250 H0Z" fill="#111"/>
+</svg>

@@ -1,0 +1,111 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <!-- Íconos locales (no dependen de internet durante la presentación) -->
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'estiloHeader.css' %}?v=20261116-natgeo">
+    <title>{% block title %}Call Center National Geographic{% endblock %}</title>
+    {% block links %}{% endblock %}
+</head>
+<body>
+    <nav class="MainNav">
+        <div id="NavbarIzq">
+            <a href="{% if user.is_authenticated %}{% if user.admin or user.tecnico %}/Administracion/{% else %}/Inicio/{{ user.id }}/{% endif %}{% else %}/{% endif %}" id="logo">
+                <span class="LogoMarco"></span> NatGeo Call Center
+            </a>
+            <ul>
+                <li><a href="{% url 'documentales_lista' %}">Documentales</a></li>
+                <li><a href="/api/">API REST</a></li>
+                {% if user.is_authenticated %}
+                    {% if user.admin or user.tecnico %}
+                        <li><a href="/Administracion/">Administración</a></li>
+                        {% if user.admin %}<li><a href="{% url 'analytics_ia' %}">Analytics IA</a></li>{% endif %}
+                        {% if user.admin %}<li><a href="/GestionUsuarios/">Gestión de Usuarios</a></li>{% endif %}
+                    {% else %}
+                        <li><a href="/Inicio/{{ user.id }}/">Inicio</a></li>
+                        <li><a href="{% url 'mi_perfil' %}">Mi perfil</a></li>
+                        <li><a href="{% url 'suscripcion' %}">Suscripción</a></li>
+                    {% endif %}
+                {% else %}
+                    <li><a href="/">Inicio</a></li>
+                {% endif %}
+            </ul>
+        </div>
+
+        <div id="NavbarDer">
+            <ul>
+                {% if user.is_authenticated %}
+                    <li>
+                        <span style="color: white; margin-right: 15px;">
+                            <i class="fas fa-user"></i> {{ user.usuario }}
+                            {% if user.admin %}
+                                <span style="background: #FFCE00; color: #111; padding: 2px 5px; border-radius: 3px; font-size: 0.8em; margin-left: 5px;">Admin</span>
+                            {% elif user.tecnico %}
+                                <span style="background: #e9e6dc; color: #111; padding: 2px 5px; border-radius: 3px; font-size: 0.8em; margin-left: 5px;">Técnico</span>
+                            {% endif %}
+                        </span>
+                    </li>
+                    <li>
+                        <form method="post" action="{% url 'Logout' %}" class="logout-form">
+                            {% csrf_token %}
+                            <button type="submit" class="logout-btn">
+                                <i class="fas fa-sign-out-alt"></i> Cerrar Sesión
+                            </button>
+                        </form>
+                    </li>
+                {% else %}
+                    <li><a href="/Login/"><i class="fas fa-sign-in-alt"></i> Ingresar</a></li>
+                    <li><a href="/Register/"><i class="fas fa-user-plus"></i> Registrarse</a></li>
+                {% endif %}
+            </ul>
+        </div>
+    </nav>
+
+    <main>
+        {% if messages %}
+        <div class="Mensajes">
+            {% for message in messages %}<p class="Mensaje {{ message.tags }}">{{ message }}</p>{% endfor %}
+        </div>
+        {% endif %}
+        {% block content %}
+        {% endblock %}
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-content">
+            <section class="footer-section">
+                <h2>Contacto</h2>
+                <p>Instagram</p>
+                <p>Facebook</p>
+            </section>
+            <section class="footer-section">
+                <h2>Ubicación</h2>
+                <p>Av. Américo Vespucio 974, Maipú, Región Metropolitana</p>
+            </section>
+            <p class="footer-copyright">© 2026 Proyecto académico de atención al cliente con temática National Geographic.</p>
+        </div>
+    </footer>
+
+    {% block js %}{% endblock %}
+
+    <style>
+        .logout-form { display: inline; margin: 0; padding: 0; }
+        .logout-btn {
+            background: none; border: none; color: white; cursor: pointer;
+            padding: 8px 12px; border-radius: 4px; transition: all 0.3s ease;
+            font-family: 'Poppins', sans-serif; font-size: 14px;
+            display: inline-flex; align-items: center; gap: 5px;
+        }
+        .logout-btn:hover { background-color: rgba(255, 255, 255, 0.1); color: #FFCE00; }
+        #NavbarDer ul { display: flex; align-items: center; gap: 10px; }
+        #NavbarDer ul li { display: flex; align-items: center; }
+        .LogoMarco { display: inline-block; width: 14px; height: 20px; border: 4px solid #FFCE00; }
+        .Mensajes { max-width: 1200px; margin: 15px auto 0; padding: 0 16px; font-family: 'Poppins', sans-serif; }
+        .Mensaje { padding: 10px 14px; border-radius: 6px; margin-bottom: 8px; background: #d4edda; color: #155724; }
+        .Mensaje.error { background: #f8d7da; color: #721c24; }
+    </style>
+</body>
+</html>

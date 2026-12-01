@@ -1,0 +1,196 @@
+@import url('https://fonts.googleapis.com/css2?family=DM+Sans:ital,wght@0,400;0,500;0,700;1,400;1,500;1,700&display=swap');
+
+::-webkit-scrollbar {
+    width: 10px;
+}
+
+::-webkit-scrollbar-track {
+    background: #f1f1f1;
+}
+
+::-webkit-scrollbar-thumb {
+    background: #888;
+}
+
+::-webkit-scrollbar-thumb:hover {
+    background: #555;
+}
+
+/* Dos columnas (formulario e historial). Con flex-wrap, en pantallas
+   angostas el historial pasa debajo del formulario. */
+.MainTodo {
+    width: 100%;
+    max-width: 1300px;
+    margin: 30px auto 0;
+    padding: 0 16px;
+    display: flex;
+    flex-wrap: wrap;
+    align-items: flex-start;
+    justify-content: center;
+    gap: 25px;
+}
+
+.MainPreguntar {
+    flex: 1 1 520px;
+    max-width: 760px;
+    min-width: 0;
+    background: white;
+    border: 1px solid var(--ng-borde);
+    border-top: 5px solid var(--ng-amarillo);
+    box-shadow: var(--ng-sombra);
+    border-radius: 6px;
+    padding: 20px;
+}
+
+.MainPreguntas {
+    flex: 1 1 340px;
+    max-width: 480px;
+    min-width: 0;
+    max-height: 640px;
+    overflow-y: auto;
+    background: white;
+    border: 1px solid var(--ng-borde);
+    border-top: 5px solid var(--ng-negro);
+    box-shadow: var(--ng-sombra);
+    border-radius: 6px;
+    padding: 15px;
+}
+
+#Titulo {
+    text-align: center;
+    font-family: "DM Sans", sans-serif;
+    color: var(--ng-texto);
+}
+
+.Preguntas {
+    background-color: var(--ng-fondo);
+    border-left: 4px solid var(--ng-amarillo);
+    border-radius: 5px;
+    margin-top: 12px;
+    padding: 8px 10px;
+    font-family: "DM Sans", sans-serif;
+    overflow-wrap: anywhere;
+}
+
+.Preguntas a {
+    text-decoration: none;
+    color: var(--ng-texto);
+}
+
+.Preguntas a h1 {
+    font-size: 15px;
+}
+
+.Preguntas a h4 {
+    font-size: 13px;
+    font-weight: 500;
+    color: var(--ng-gris);
+}
+
+.Preguntas a p {
+    font-size: 13px;
+    margin: 0;
+}
+
+/* Formulario de nueva consulta */
+.InsPreguntas {
+    width: 100%;
+    color: var(--ng-texto);
+    font-family: "DM Sans", sans-serif;
+}
+
+.InsPreguntas h2 {
+    margin-bottom: 10px;
+}
+
+.InsPreguntas label {
+    display: block;
+    font-weight: 600;
+    margin-top: 10px;
+    margin-bottom: 4px;
+}
+
+.InsPreguntas input[type="text"],
+.InsPreguntas select,
+.InsPreguntas textarea {
+    width: 100%;
+    max-width: 520px;
+    padding: 8px 10px;
+    border-radius: 5px;
+    border: 1px solid var(--ng-borde);
+    background: white;
+    font-family: "DM Sans", sans-serif;
+    font-size: 14px;
+    outline: none;
+}
+
+.InsPreguntas textarea {
+    display: block;
+    height: 120px;
+    resize: vertical;
+}
+
+.InsPreguntas input[type="text"]:focus,
+.InsPreguntas select:focus,
+.InsPreguntas textarea:focus {
+    border-color: var(--ng-amarillo);
+    box-shadow: 0 0 0 3px rgba(255, 206, 0, 0.35);
+}
+
+.InsPreguntas input[type="submit"] {
+    display: block;
+    cursor: pointer;
+    width: 200px;
+    height: 40px;
+    box-shadow: 0 2px 6px rgba(0, 0, 0, 0.2);
+    border-radius: 4px;
+    font-weight: bold;
+    background-color: var(--ng-amarillo);
+    border: none;
+    color: var(--ng-negro);
+    margin-top: 18px;
+}
+
+.InsPreguntas input[type="submit"]:hover {
+    background-color: var(--ng-amarillo-oscuro);
+}
+
+/* Documental relacionado en el historial */
+.DocRelacionado {
+    font-size: 13px;
+    margin: 4px 0 0;
+}
+
+.DocRelacionado a {
+    color: #000;
+    background: #FFCE00;
+    padding: 1px 6px;
+    border-radius: 4px;
+    text-decoration: none;
+}
+
+/* Perfil de cliente en el inicio */
+.PerfilCliente {
+    background: var(--ng-fondo);
+    border-left: 4px solid var(--ng-negro);
+    border-radius: 5px;
+    padding: 10px 12px;
+    margin-bottom: 15px;
+    font-size: 14px;
+    line-height: 1.6;
+}
+
+.PerfilCliente a {
+    color: var(--ng-texto);
+}
+
+.EditarPerfil {
+    display: inline-block;
+    margin-top: 6px;
+    font-weight: 600;
+}
+
+/* Texto y formulario de la página Mi perfil */
+.InsPreguntas > p {
+    margin-bottom: 10px;
+}

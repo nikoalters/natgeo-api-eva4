@@ -1,0 +1,64 @@
+{% extends "componentes/header.html" %}
+{% load static humanize_clp %}
+
+{% block title %}Suscripción National Geographic{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'documentales.css' %}">
+<link rel="stylesheet" href="{% static 'pagos.css' %}">
+{% endblock %}
+
+{% block content %}
+<section class="Catalogo">
+    <h1 class="TituloNG"><span class="MarcoNG"></span> Suscripción Explorador</h1>
+
+    {% if activa %}
+    <p class="EstadoSuscripcion activa"><i class="fas fa-check-circle"></i>
+        Tu suscripción está activa hasta el {{ vigente_hasta|date:"d-m-Y" }}.
+        Tus consultas al call center se atienden con <strong>prioridad alta</strong>.</p>
+    {% else %}
+    <p class="EstadoSuscripcion"><i class="fas fa-info-circle"></i>
+        No tienes una suscripción activa. Al suscribirte, tus consultas al call center
+        se atienden con <strong>prioridad alta</strong>.</p>
+    {% endif %}
+
+    <div class="Planes">
+        {% for plan in planes %}
+        <form method="post" action="{% url 'webpay_pagar' %}" class="Plan">
+            {% csrf_token %}
+            <h2>{{ plan.nombre }}</h2>
+            <p class="Precio">${{ plan.monto|clp }}</p>
+            <p>{{ plan.dias }} días de acceso</p>
+            <input type="hidden" name="plan" value="{{ plan.codigo }}">
+            <button type="submit" class="BtnNG"><i class="fas fa-credit-card"></i> Pagar con Webpay</button>
+        </form>
+        {% endfor %}
+    </div>
+
+    <p class="NotaPrueba"><i class="fas fa-flask"></i> Ambiente de <strong>integración</strong> de Transbank:
+        no se cobra dinero real. Tarjeta de prueba VISA <code>4051 8856 0044 6623</code>, CVV <code>123</code>,
+        cualquier fecha futura (aprueba). Mastercard <code>5186 0595 5959 0568</code> genera un rechazo.
+        En la autenticación del banco simulado: RUT <code>11.111.111-1</code>, clave <code>123</code>.</p>
+
+    <h2>Historial de pagos</h2>
+    {% if pagos %}
+    <table class="TablaPagos">
+        <thead><tr><th>Fecha</th><th>Plan</th><th>Monto</th><th>Orden</th><th>Estado</th><th>Vigente hasta</th></tr></thead>
+        <tbody>
+        {% for pago in pagos %}
+            <tr>
+                <td>{{ pago.creado|date:"d-m-Y H:i" }}</td>
+                <td>{{ pago.nombre_plan }}</td>
+                <td>${{ pago.monto|clp }}</td>
+                <td>{{ pago.orden_compra }}</td>
+                <td><span class="EstadoPago {{ pago.estado }}">{{ pago.get_estado_display }}</span></td>
+                <td>{{ pago.vigente_hasta|date:"d-m-Y"|default:"-" }}</td>
+            </tr>
+        {% endfor %}
+        </tbody>
+    </table>
+    {% else %}
+    <p>Todavía no tienes pagos.</p>
+    {% endif %}
+</section>
+{% endblock %}
