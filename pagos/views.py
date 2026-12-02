@@ -17,10 +17,12 @@ def url_retorno(request):
 @login_required
 def suscripcion(request):
     """Página con los planes y el historial de pagos del usuario."""
-    planes = [
-        {'codigo': codigo, 'nombre': nombre, 'monto': monto, 'dias': dias}
-        for codigo, (nombre, monto, dias) in Pago.PLANES.items()
-    ]
+    mensual = Pago.PLANES['explorador_mensual'][1]
+    planes = []
+    for codigo, (nombre, monto, dias) in Pago.PLANES.items():
+        # Ahorro del plan anual frente a pagar 12 meses
+        ahorro = round(100 - monto * 100 / (mensual * 12)) if dias >= 365 else 0
+        planes.append({'codigo': codigo, 'nombre': nombre, 'monto': monto, 'dias': dias, 'ahorro': ahorro})
     return render(request, 'pagos/suscripcion.html', {
         'planes': planes,
         'pagos': Pago.objects.filter(usuario=request.user),
@@ -69,6 +71,9 @@ def retorno(request):
             pago = None
     elif tbk_orden:
         # 2) El usuario anuló, 3) se agotó el tiempo o 4) error en el formulario
-        pago = webpay.anular_pago(tbk_orden) or Pago.objects.filter(orden_compra=tbk_orden).first()
+        pago = webpay.anular_pago(tbk_orden)
+        if pago is None and request.user.is_authenticated:
+            # Ya estaba procesado: solo su dueño puede volver a ver el comprobante
+            pago = Pago.objects.filter(orden_compra=tbk_orden, usuario=request.user).first()
 
     return render(request, 'pagos/resultado.html', {'pago': pago})

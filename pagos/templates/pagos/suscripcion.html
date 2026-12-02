@@ -1,64 +1,97 @@
 {% extends "componentes/header.html" %}
 {% load static humanize_clp %}
 
-{% block title %}Suscripción National Geographic{% endblock %}
+{% block title %}Suscripción Explorador · National Geographic{% endblock %}
 
 {% block links %}
-<link rel="stylesheet" href="{% static 'documentales.css' %}">
-<link rel="stylesheet" href="{% static 'pagos.css' %}">
+<link rel="stylesheet" href="{% static 'pagos.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
-<section class="Catalogo">
-    <h1 class="TituloNG"><span class="MarcoNG"></span> Suscripción Explorador</h1>
+<section class="SusHero">
+    <div class="SusHero-texto">
+        <p class="SusHero-etiqueta"><i class="fas fa-compass"></i> Suscripción Explorador</p>
+        <h1>Explora más.<br><span>Te atendemos primero.</span></h1>
+        <p>Con la suscripción Explorador tus consultas al call center entran con <strong>prioridad alta</strong>.
+           El pago se hace de forma segura con <strong>Webpay Plus</strong> de Transbank.</p>
+    </div>
+    <div class="SusEstado {% if activa %}activa{% endif %}">
+        {% if activa %}
+            <i class="fas fa-check-circle"></i>
+            <div>
+                <strong>Suscripción activa</strong>
+                <span>Vigente hasta el {{ vigente_hasta|date:"d \d\e F \d\e Y" }}</span>
+            </div>
+        {% else %}
+            <i class="fas fa-user-astronaut"></i>
+            <div>
+                <strong>Sin suscripción activa</strong>
+                <span>Elige un plan para activarla al instante</span>
+            </div>
+        {% endif %}
+    </div>
+</section>
 
-    {% if activa %}
-    <p class="EstadoSuscripcion activa"><i class="fas fa-check-circle"></i>
-        Tu suscripción está activa hasta el {{ vigente_hasta|date:"d-m-Y" }}.
-        Tus consultas al call center se atienden con <strong>prioridad alta</strong>.</p>
-    {% else %}
-    <p class="EstadoSuscripcion"><i class="fas fa-info-circle"></i>
-        No tienes una suscripción activa. Al suscribirte, tus consultas al call center
-        se atienden con <strong>prioridad alta</strong>.</p>
+<section class="SusContenido">
+    {% if messages %}
+        {% for message in messages %}<p class="SusMensaje {{ message.tags }}"><i class="fas fa-exclamation-triangle"></i> {{ message }}</p>{% endfor %}
     {% endif %}
 
-    <div class="Planes">
+    <div class="SusPlanes">
         {% for plan in planes %}
-        <form method="post" action="{% url 'webpay_pagar' %}" class="Plan">
+        <form method="post" action="{% url 'webpay_pagar' %}" class="SusPlan {% if plan.ahorro %}destacado{% endif %}">
             {% csrf_token %}
+            {% if plan.ahorro %}<span class="SusPlan-cinta">Ahorra {{ plan.ahorro }}%</span>{% endif %}
             <h2>{{ plan.nombre }}</h2>
-            <p class="Precio">${{ plan.monto|clp }}</p>
-            <p>{{ plan.dias }} días de acceso</p>
+            <p class="SusPlan-precio">${{ plan.monto|clp }}<small> / {% if plan.dias >= 365 %}año{% else %}mes{% endif %}</small></p>
+            <ul>
+                <li><i class="fas fa-check"></i> {{ plan.dias }} días de acceso</li>
+                <li><i class="fas fa-check"></i> Prioridad alta en el call center</li>
+                <li><i class="fas fa-check"></i> Se suma a tu suscripción vigente</li>
+                <li><i class="fas fa-lock"></i> Pago seguro con Webpay Plus</li>
+            </ul>
             <input type="hidden" name="plan" value="{{ plan.codigo }}">
-            <button type="submit" class="BtnNG"><i class="fas fa-credit-card"></i> Pagar con Webpay</button>
+            <button type="submit" class="SusBoton"><i class="fas fa-credit-card"></i> Pagar con Webpay</button>
         </form>
         {% endfor %}
+
+        <aside class="SusPrueba">
+            <h3><i class="fas fa-flask"></i> Datos de prueba</h3>
+            <p>Ambiente de <strong>integración</strong> de Transbank: no se cobra dinero real.</p>
+            <div class="MiniTarjeta">
+                <span class="MiniTarjeta-marca">VISA</span>
+                <span class="MiniTarjeta-num">4051 8856 0044 6623</span>
+                <span class="MiniTarjeta-pie">CVV 123 · cualquier fecha futura</span>
+            </div>
+            <dl>
+                <dt>RUT banco simulado</dt><dd><code>11.111.111-1</code></dd>
+                <dt>Clave</dt><dd><code>123</code></dd>
+                <dt>Para probar un rechazo</dt><dd><code>5186 0595 5959 0568</code></dd>
+            </dl>
+        </aside>
     </div>
 
-    <p class="NotaPrueba"><i class="fas fa-flask"></i> Ambiente de <strong>integración</strong> de Transbank:
-        no se cobra dinero real. Tarjeta de prueba VISA <code>4051 8856 0044 6623</code>, CVV <code>123</code>,
-        cualquier fecha futura (aprueba). Mastercard <code>5186 0595 5959 0568</code> genera un rechazo.
-        En la autenticación del banco simulado: RUT <code>11.111.111-1</code>, clave <code>123</code>.</p>
-
-    <h2>Historial de pagos</h2>
+    <h2 class="SusTitulo"><span class="MarcoNG"></span> Historial de pagos</h2>
     {% if pagos %}
+    <div class="SusTablaWrap">
     <table class="TablaPagos">
-        <thead><tr><th>Fecha</th><th>Plan</th><th>Monto</th><th>Orden</th><th>Estado</th><th>Vigente hasta</th></tr></thead>
+        <thead><tr><th>Fecha</th><th>Plan</th><th>Monto</th><th>Orden de compra</th><th>Estado</th><th>Vigente hasta</th></tr></thead>
         <tbody>
         {% for pago in pagos %}
             <tr>
                 <td>{{ pago.creado|date:"d-m-Y H:i" }}</td>
                 <td>{{ pago.nombre_plan }}</td>
-                <td>${{ pago.monto|clp }}</td>
-                <td>{{ pago.orden_compra }}</td>
+                <td><strong>${{ pago.monto|clp }}</strong></td>
+                <td><code>{{ pago.orden_compra }}</code></td>
                 <td><span class="EstadoPago {{ pago.estado }}">{{ pago.get_estado_display }}</span></td>
-                <td>{{ pago.vigente_hasta|date:"d-m-Y"|default:"-" }}</td>
+                <td>{{ pago.vigente_hasta|date:"d-m-Y"|default:"—" }}</td>
             </tr>
         {% endfor %}
         </tbody>
     </table>
+    </div>
     {% else %}
-    <p>Todavía no tienes pagos.</p>
+    <div class="SusVacio"><i class="fas fa-receipt"></i><p>Todavía no tienes pagos. Cuando pagues, aquí verás cada transacción con su estado.</p></div>
     {% endif %}
 </section>
 {% endblock %}

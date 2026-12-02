@@ -1,0 +1,14 @@
+{# Barra superior común de las páginas de la API (guía, Swagger, ReDoc, API navegable) #}
+<header class="BarraApi">
+    <a class="BarraApi-logo" href="/">
+        <span class="BarraApi-marco"></span>
+        <span>NatGeo <strong>API</strong></span>
+    </a>
+    <nav class="BarraApi-links">
+        <a href="{% url 'api_guia' %}" class="{% if seccion == 'guia' %}activo{% endif %}"><i class="fas fa-book-open"></i> Guía</a>
+        <a href="{% url 'swagger' %}" class="{% if seccion == 'swagger' %}activo{% endif %}"><i class="fas fa-flask"></i> Swagger</a>
+        <a href="{% url 'redoc' %}" class="{% if seccion == 'redoc' %}activo{% endif %}"><i class="fas fa-file-alt"></i> ReDoc</a>
+        <a href="{% url 'api-root' %}" class="{% if seccion == 'navegable' %}activo{% endif %}"><i class="fas fa-code"></i> API navegable</a>
+        <a href="/" class="BarraApi-sitio"><i class="fas fa-globe-americas"></i> Sitio web</a>
+    </nav>
+</header>

@@ -149,6 +149,9 @@ class ConsultaSerializer(serializers.ModelSerializer):
     """Consulta (ticket) del cliente. Estado y Prioridad los maneja el
     personal; el cliente solo escribe Titulo, Pregunta, Categoria y Documental."""
 
+    # Solo las categorías National Geographic (el modelo conserva las antiguas)
+    Categoria = serializers.ChoiceField(choices=Preguntas.CATEGORIAS_NATGEO)
+
     cliente = serializers.CharField(source='Usuario.usuario', read_only=True)
     documental_info = DocumentalResumenSerializer(source='Documental', read_only=True)
     total_respuestas = serializers.IntegerField(read_only=True)
@@ -164,14 +167,7 @@ class ConsultaSerializer(serializers.ModelSerializer):
         read_only_fields = ['idPregunta', 'Estado', 'Prioridad', 'cliente', 'Fecha_creacion']
         extra_kwargs = {
             'Documental': {'help_text': 'ID del documental sobre el que se consulta (opcional)'},
-            'Categoria': {'help_text': 'contenido, educativo, acceso_digital u otros'},
         }
-
-    def validate_Categoria(self, value):
-        permitidas = [codigo for codigo, _ in Preguntas.CATEGORIAS_NATGEO]
-        if value not in permitidas:
-            raise serializers.ValidationError(f'Use una de: {", ".join(permitidas)}')
-        return value
 
     def get_url_web(self, obj) -> str:
         return url_absoluta(self, 'respuestas', obj.Usuario_id, obj.idPregunta)

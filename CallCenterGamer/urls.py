@@ -31,6 +31,8 @@ urlpatterns = [
 
     # Evaluación 4: API REST (Django REST Framework + Simple JWT + Guardian)
     path('api/', include('api.urls')),
+    # Login/logout de la API navegable de DRF (sesión)
+    path('api-auth/', include('rest_framework.urls')),
     # Evaluación 4: integración externa Webpay Plus (suscripción)
     path('Suscripcion/', include('pagos.urls')),
 ]

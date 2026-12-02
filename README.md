@@ -12,7 +12,7 @@ Esta entrega continúa el proyecto de la Evaluación 3 (catálogo de documentale
 | Django Guardian | Permisos **por objeto**: cada cliente solo puede ver o editar *sus* consultas, *sus* reseñas y *sus* pagos |
 | Integración externa | **Webpay Plus (Transbank, Chile)**: pago de una suscripción "Explorador" |
 | Deploy en Render | `build.sh`, WhiteNoise, Gunicorn, PostgreSQL con `dj-database-url` (PPT 4) |
-| Documentación | Este archivo, Swagger en `/api/docs/` y colección de Postman en `docs/` |
+| Documentación | Guía visual en `/api/guia/`, Swagger en `/api/docs/`, ReDoc en `/api/redoc/`, este archivo y colección de Postman |
 
 **URL en Render:** `https://<su-servicio>.onrender.com` *(completar después del deploy)*
 
@@ -37,16 +37,18 @@ api/               EVALUACIÓN 4: API REST
   ├─ serializers.py    modelos <-> JSON
   ├─ api.py            ViewSets (CRUD)
   ├─ urls.py           router de DRF + rutas JWT + Swagger
+  ├─ portal.py         guía visual de la API (/api/guia/)
   ├─ permissions.py    permisos (modelo y objeto con Guardian)
   ├─ signals.py        asigna permisos de Guardian al crear objetos
-  ├─ tests.py          30 pruebas automáticas de la API
+  ├─ templates/        guía, Swagger, ReDoc y API navegable con diseño NatGeo
+  ├─ tests.py          34 pruebas automáticas de la API
   └─ management/commands/preparar_demo.py
 pagos/             EVALUACIÓN 4: integración Webpay Plus
   ├─ models.py         modelo Pago
   ├─ webpay.py         crear / confirmar (commit) / anular transacciones
   └─ views.py          páginas de suscripción y return URL de Webpay
 build.sh           script de construcción para Render
-docs/              colección de Postman / Thunder Client
+api/static/api/     estilos de la API y colección de Postman / Thunder Client
 ```
 
 ## 3. Ejecutar en local (Windows)
@@ -63,11 +65,12 @@ python manage.py runserver 127.0.0.1:8001
 ```
 
 - Sitio web: http://127.0.0.1:8001/
+- **Guía de la API: http://127.0.0.1:8001/api/guia/**
 - API navegable: http://127.0.0.1:8001/api/
 - Swagger: http://127.0.0.1:8001/api/docs/ · ReDoc: http://127.0.0.1:8001/api/redoc/
 - Admin de Django: http://127.0.0.1:8001/admin/
 
-Pruebas automáticas (61 en total: 31 de la Evaluación 3 + 30 de la API):
+Pruebas automáticas (65 en total: 31 de la Evaluación 3 + 34 de la API):
 
 ```powershell
 python manage.py test
@@ -211,6 +214,7 @@ Para usar un comercio real, defina `WEBPAY_AMBIENTE=produccion`, `WEBPAY_COMMERC
 | `SECRET_KEY` | Una clave larga y aleatoria |
 | `PYTHON_VERSION` | `3.13` (opcional: también lo indica el archivo `.python-version`) |
 | `ADMIN_USUARIO` · `ADMIN_CORREO` · `ADMIN_PASSWORD` | Datos del administrador que crea `build.sh` |
+| `DEMO_PASSWORD` | *(Opcional)* Crea las cuentas de prueba de la sección 10 con esta contraseña |
 
 `build.sh` instala las dependencias, ejecuta `collectstatic` y `migrate`, carga el catálogo y crea el administrador. Render define la variable `RENDER`, por eso en producción `DEBUG` queda en `False` automáticamente, y `RENDER_EXTERNAL_HOSTNAME` se agrega sola a `ALLOWED_HOSTS`.
 
@@ -218,4 +222,16 @@ El plan gratuito se "duerme" tras 15 minutos sin visitas; la primera petición p
 
 ## 9. Probar con Postman o Thunder Client
 
-Importe `docs/NatGeo_API.postman_collection.json` (Thunder Client: *Collections → Import*). Cambie la variable `base_url` por la URL de Render y ejecute **Login (obtener JWT)**: el token se guarda automáticamente en la variable `access`.
+Importe `api/static/api/NatGeo_API.postman_collection.json` (Thunder Client: *Collections → Import*). Cambie la variable `base_url` por la URL de Render y ejecute **Login (obtener JWT)**: el token se guarda automáticamente en la variable `access`.
+
+## 10. Cuentas de prueba (opcional)
+
+Si se define la variable `DEMO_PASSWORD`, `build.sh` crea estas cuentas con reseñas y consultas de ejemplo, pensadas para revisar los permisos de Guardian sin tener que registrar usuarios:
+
+| Usuario | Rol | Qué permite comprobar |
+|---|---|---|
+| `ana_explora` | Cliente | Ve y edita solo sus 2 reseñas y su consulta sobre *Free Solo* |
+| `beto_explora` | Cliente | No puede editar las reseñas de Ana (403) ni ver su consulta (404) |
+| `tecnico_ng` | Técnico | Ve todas las consultas y puede cambiar su Estado y Prioridad |
+
+La contraseña de las tres cuentas es el valor de `DEMO_PASSWORD`. No se guarda en el repositorio: se entrega junto con la URL de Render.

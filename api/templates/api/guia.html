@@ -1,0 +1,264 @@
+{% load static humanize_clp %}
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Guía de la API · National Geographic</title>
+    <link rel="icon" href="{% static 'api/favicon.svg' %}" type="image/svg+xml">
+    <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+    <link rel="stylesheet" href="{% static 'api/natgeo-api.css' %}">
+    <link rel="stylesheet" href="{% static 'api/guia.css' %}">
+</head>
+<body>
+{% include "api/barra_api.html" with seccion="guia" %}
+
+<!-- Portada -->
+<section class="Hero">
+    <div class="Hero-contenido">
+        <p class="Hero-etiqueta"><span class="Punto"></span> Evaluación 4 · Programación Back End</p>
+        <h1>API REST <span>National Geographic</span></h1>
+        <p class="Hero-texto">Catálogo de documentales, reseñas, call center y suscripciones con Webpay Plus.
+            Autenticación con JWT y permisos por objeto con Django Guardian.</p>
+
+        <div class="UrlBase">
+            <span class="UrlBase-label">URL base</span>
+            <code id="url-base">{{ base }}</code>
+            <button class="BtnCopiar" data-copiar="url-base" title="Copiar"><i class="far fa-copy"></i></button>
+        </div>
+
+        <div class="Hero-botones">
+            <a class="Btn Btn-amarillo" href="{% url 'swagger' %}"><i class="fas fa-flask"></i> Probar en Swagger</a>
+            <a class="Btn Btn-borde" href="{% static 'api/NatGeo_API.postman_collection.json' %}" download><i class="fas fa-download"></i> Colección Postman</a>
+            <a class="Btn Btn-borde" href="{% url 'api-root' %}"><i class="fas fa-code"></i> API navegable</a>
+        </div>
+    </div>
+    <div class="Hero-marco" aria-hidden="true">
+        <div class="Terminal">
+            {% if ejemplo %}
+            <div class="Terminal-barra"><span></span><span></span><span></span><em>GET /api/documentales/?tema={{ ejemplo.tema }}</em></div>
+<pre><span class="t-gris">HTTP 200 OK</span>
+{
+  <span class="t-clave">"count"</span>: <span class="t-num">1</span>,
+  <span class="t-clave">"results"</span>: [{
+    <span class="t-clave">"id"</span>: <span class="t-num">{{ ejemplo.id }}</span>,
+    <span class="t-clave">"titulo"</span>: <span class="t-str">"{{ ejemplo.titulo }}"</span>,
+    <span class="t-clave">"tema"</span>: <span class="t-str">"{{ ejemplo.tema }}"</span>,
+    <span class="t-clave">"anio"</span>: <span class="t-num">{{ ejemplo.anio }}</span>,
+    <span class="t-clave">"promedio_puntuacion"</span>: <span class="t-num">{% if ejemplo.promedio %}{{ ejemplo.promedio|floatformat:1 }}{% else %}null{% endif %}</span>,
+    <span class="t-clave">"url_ficha"</span>: <span class="t-str">".../Documentales/{{ ejemplo.id }}/"</span>
+  }]
+}</pre>
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<!-- Cifras en vivo -->
+<section class="Stats">
+    {% for icono, valor, texto in stats %}
+    <div class="Stat">
+        <i class="fas {{ icono }}"></i>
+        <strong>{{ valor }}</strong>
+        <span>{{ texto }}</span>
+    </div>
+    {% endfor %}
+</section>
+
+<div class="Pagina">
+    <!-- Índice lateral -->
+    <aside class="Indice">
+        <p class="Indice-titulo">Contenido</p>
+        <a href="#tecnologias">Tecnologías</a>
+        <a href="#inicio-rapido">Inicio rápido</a>
+        <a href="#endpoints">Endpoints</a>
+        {% for titulo, icono, desc, endpoints in grupos %}
+        <a class="Indice-sub" href="#grupo-{{ forloop.counter }}">{{ titulo }}</a>
+        {% endfor %}
+        <a href="#permisos">Permisos (Guardian)</a>
+        <a href="#webpay">Webpay Plus</a>
+        <a href="#respuestas">Códigos de respuesta</a>
+    </aside>
+
+    <main class="Contenido">
+
+        <!-- Tecnologías -->
+        <section id="tecnologias" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Tecnologías</h2>
+            <div class="Tecnologias">
+                <div class="Tec"><i class="fas fa-layer-group"></i><strong>Django REST Framework</strong><span>Serializers, ViewSets y routers</span></div>
+                <div class="Tec"><i class="fas fa-key"></i><strong>Simple JWT</strong><span>Access, refresh, rotación y lista negra</span></div>
+                <div class="Tec"><i class="fas fa-user-shield"></i><strong>Django Guardian</strong><span>Permisos sobre cada objeto</span></div>
+                <div class="Tec"><i class="fas fa-credit-card"></i><strong>Webpay Plus</strong><span>Pagos con Transbank (Chile)</span></div>
+                <div class="Tec"><i class="fas fa-cloud"></i><strong>Render</strong><span>Gunicorn, WhiteNoise y PostgreSQL</span></div>
+                <div class="Tec"><i class="fas fa-book"></i><strong>OpenAPI 3</strong><span>Swagger y ReDoc automáticos</span></div>
+            </div>
+        </section>
+
+        <!-- Inicio rápido -->
+        <section id="inicio-rapido" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Inicio rápido</h2>
+            <p class="Lead">Tres pasos para usar la API desde Postman, Thunder Client o cualquier cliente REST.</p>
+            <div class="Pasos">
+                <article class="Paso">
+                    <span class="Paso-num">1</span>
+                    <h3>Obtén tu token</h3>
+                    <p>Envía tu usuario y contraseña. ¿No tienes cuenta? Usa <code>POST auth/registro/</code>.</p>
+<pre class="Codigo"><span class="Metodo POST">POST</span> /api/auth/token/
+{
+  "usuario": "explorador1",
+  "password": "********"
+}</pre>
+                </article>
+                <article class="Paso">
+                    <span class="Paso-num">2</span>
+                    <h3>Envíalo en cada petición</h3>
+                    <p>Copia el <code>access</code> de la respuesta y agrégalo como encabezado.</p>
+<pre class="Codigo">Authorization: Bearer eyJhbGciOi...
+
+<span class="Metodo GET">GET</span> /api/consultas/
+<span class="c-gris"># solo verás tus consultas</span></pre>
+                </article>
+                <article class="Paso">
+                    <span class="Paso-num">3</span>
+                    <h3>Renuévalo cuando venza</h3>
+                    <p>El access dura 60 minutos. Con el refresh pides uno nuevo sin volver a ingresar.</p>
+<pre class="Codigo"><span class="Metodo POST">POST</span> /api/auth/token/refresh/
+{
+  "refresh": "eyJhbGciOi..."
+}</pre>
+                </article>
+            </div>
+        </section>
+
+        <!-- Endpoints -->
+        <section id="endpoints" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Endpoints</h2>
+            <p class="Lead">Todas las rutas parten de <code>/api/</code>. Las listas vienen paginadas de a 10 (<code>?page=2</code>).</p>
+
+            {% for titulo, icono, desc, endpoints in grupos %}
+            <div class="Grupo" id="grupo-{{ forloop.counter }}">
+                <div class="Grupo-cabecera">
+                    <span class="Grupo-icono"><i class="fas {{ icono }}"></i></span>
+                    <div>
+                        <h3>{{ titulo }}</h3>
+                        <p>{{ desc }}</p>
+                    </div>
+                </div>
+                <div class="Tabla">
+                    {% for metodo, ruta, acceso, descripcion in endpoints %}
+                    <div class="Fila">
+                        <span class="Metodo {{ metodo }}">{{ metodo }}</span>
+                        <code class="Ruta"><span class="Ruta-base">/api/</span>{{ ruta }}</code>
+                        <span class="Acceso {{ acceso.0 }}">{{ acceso.1 }}</span>
+                        <span class="Fila-desc">{{ descripcion }}</span>
+                    </div>
+                    {% endfor %}
+                </div>
+            </div>
+            {% endfor %}
+        </section>
+
+        <!-- Permisos -->
+        <section id="permisos" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Permisos con Django Guardian</h2>
+            <p class="Lead">Los permisos de Django normales valen para <em>toda</em> la tabla. Guardian los asigna sobre
+                <strong>un objeto específico</strong>: al crear una reseña, una consulta o un pago, su dueño recibe permisos solo sobre ese registro.</p>
+
+            <div class="Guardian">
+                <div class="Guardian-objeto">
+                    <i class="fas fa-ticket-alt"></i>
+                    <strong>Consulta #12</strong>
+                    <span>"¿Free Solo está en 4K?"</span>
+                    <small>creada por <b>ana</b></small>
+                </div>
+                <div class="Guardian-reglas">
+                    <div class="Regla ok"><span class="Avatar">A</span><div><strong>ana</strong> (dueña)<small>view · change · delete sobre #12</small></div><span class="Resultado">200 OK</span></div>
+                    <div class="Regla no"><span class="Avatar">B</span><div><strong>beto</strong> (otro cliente)<small>sin permisos sobre #12</small></div><span class="Resultado">404</span></div>
+                    <div class="Regla ok"><span class="Avatar">T</span><div><strong>técnico</strong> (personal)<small>gestiona todas las consultas</small></div><span class="Resultado">200 OK</span></div>
+                </div>
+            </div>
+
+            <div class="Leyenda">
+                <div><span class="Acceso publico">Público</span> sin token</div>
+                <div><span class="Acceso token">Con token</span> cualquier usuario autenticado</div>
+                <div><span class="Acceso dueno">Dueño (Guardian)</span> quien tiene permiso sobre ese objeto</div>
+                <div><span class="Acceso personal">Admin o técnico</span> personal del call center</div>
+                <div><span class="Acceso admin">Administrador</span> permisos de modelo (add/change/delete)</div>
+            </div>
+        </section>
+
+        <!-- Webpay -->
+        <section id="webpay" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Integración Webpay Plus</h2>
+            <p class="Lead">La suscripción <strong>Explorador</strong> se paga con Webpay Plus de Transbank. Beneficio: tus consultas al call center entran con <strong>prioridad alta</strong>.</p>
+
+            <ol class="Flujo">
+                <li><span><i class="fas fa-paper-plane"></i></span><strong>Iniciar</strong><small><code>POST pagos/iniciar/</code> crea la transacción en Transbank</small></li>
+                <li><span><i class="fas fa-credit-card"></i></span><strong>Pagar</strong><small>El cliente paga en el formulario de Webpay</small></li>
+                <li><span><i class="fas fa-undo-alt"></i></span><strong>Retorno</strong><small>Transbank vuelve a <code>/Suscripcion/webpay/retorno/</code></small></li>
+                <li><span><i class="fas fa-check"></i></span><strong>Confirmar</strong><small>El backend hace <code>commit()</code> y activa la suscripción</small></li>
+            </ol>
+
+            <div class="WebpayGrid">
+                <div class="Planes">
+                    {% for plan in planes %}
+                    <div class="Plan">
+                        <span class="Plan-nombre">{{ plan.nombre }}</span>
+                        <strong>${{ plan.monto|clp }}</strong>
+                        <small>{{ plan.dias }} días · <code>{{ plan.codigo }}</code></small>
+                    </div>
+                    {% endfor %}
+                    <a class="Btn Btn-negro" href="{% url 'suscripcion' %}"><i class="fas fa-shopping-cart"></i> Probar el pago en el sitio</a>
+                </div>
+                <div>
+                    <div class="Tarjeta">
+                        <div class="Tarjeta-top"><span class="Chip"></span><span class="Tarjeta-marca">VISA</span></div>
+                        <div class="Tarjeta-numero">4051 8856 0044 6623</div>
+                        <div class="Tarjeta-pie"><span>CVV <b>123</b></span><span>Vence <b>cualquier fecha futura</b></span></div>
+                    </div>
+                    <p class="Nota"><i class="fas fa-flask"></i> Ambiente de <strong>integración</strong>: no se cobra dinero real.
+                        Banco simulado: RUT <code>11.111.111-1</code>, clave <code>123</code>.
+                        Para probar un rechazo: Mastercard <code>5186 0595 5959 0568</code>.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Códigos de respuesta -->
+        <section id="respuestas" class="Seccion">
+            <h2 class="Titulo"><span class="Marco"></span> Códigos de respuesta</h2>
+            <div class="Codigos">
+                <div><b class="c200">200</b> OK</div>
+                <div><b class="c200">201</b> Creado</div>
+                <div><b class="c200">204</b> Eliminado</div>
+                <div><b class="c200">205</b> Sesión cerrada</div>
+                <div><b class="c400">400</b> Datos inválidos</div>
+                <div><b class="c400">401</b> Falta token o es inválido</div>
+                <div><b class="c400">403</b> Sin permiso</div>
+                <div><b class="c400">404</b> No existe o no es tuyo</div>
+                <div><b class="c500">502</b> Transbank no respondió</div>
+            </div>
+        </section>
+    </main>
+</div>
+
+<footer class="Pie">
+    <span class="BarraApi-marco"></span>
+    <p>API REST National Geographic · Programación Back End · INACAP Maipú · 2026</p>
+    <p class="Pie-links"><a href="{% url 'swagger' %}">Swagger</a> · <a href="{% url 'redoc' %}">ReDoc</a> · <a href="{% url 'schema' %}">OpenAPI (YAML)</a> · <a href="/">Sitio web</a></p>
+</footer>
+
+<script>
+    // Copiar la URL base al portapapeles
+    document.querySelectorAll('.BtnCopiar').forEach(function (boton) {
+        boton.addEventListener('click', function () {
+            var texto = document.getElementById(boton.dataset.copiar).textContent;
+            navigator.clipboard.writeText(texto).then(function () {
+                boton.innerHTML = '<i class="fas fa-check"></i>';
+                setTimeout(function () { boton.innerHTML = '<i class="far fa-copy"></i>'; }, 1500);
+            });
+        });
+    });
+</script>
+</body>
+</html>

@@ -1,0 +1,27 @@
+{% extends "rest_framework/base.html" %}
+{% load static rest_framework %}
+{# API navegable de DRF con la identidad National Geographic #}
+
+{% block title %}{% if name %}{{ name }} · {% endif %}API National Geographic{% endblock %}
+
+{% block style %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'api/natgeo-api.css' %}">
+<link rel="stylesheet" href="{% static 'api/navegable-natgeo.css' %}">
+{% endblock %}
+
+{% block navbar %}
+{% include "api/barra_api.html" with seccion="navegable" %}
+<div class="SesionApi">
+    <div class="container">
+        {% if user.is_authenticated %}
+            <span><i class="fas fa-user-circle"></i> Sesión iniciada como <strong>{{ user.usuario }}</strong></span>
+            {% optional_logout request user csrf_token %}
+        {% else %}
+            <span><i class="fas fa-lock-open"></i> Navegando como visitante. Para escribir, inicie sesión o use un token JWT.</span>
+            {% optional_login request %}
+        {% endif %}
+    </div>
+</div>
+{% endblock %}

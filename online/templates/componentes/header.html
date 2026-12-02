@@ -18,7 +18,7 @@
             </a>
             <ul>
                 <li><a href="{% url 'documentales_lista' %}">Documentales</a></li>
-                <li><a href="/api/">API REST</a></li>
+                <li><a href="{% url 'api_guia' %}">API REST</a></li>
                 {% if user.is_authenticated %}
                     {% if user.admin or user.tecnico %}
                         <li><a href="/Administracion/">Administración</a></li>

@@ -47,18 +47,20 @@ INSTALLED_APPS = [
     'django.contrib.messages',
     'django.contrib.staticfiles',
     # Evaluación 4: API REST
+    # 'api' va primero para que sus plantillas reemplacen a las de DRF y Swagger
+    'api',
     'rest_framework',
     'rest_framework_simplejwt',
     'rest_framework_simplejwt.token_blacklist',
     'django_filters',
     'drf_spectacular',
+    'drf_spectacular_sidecar',  # Swagger/ReDoc servidos desde el proyecto (sin CDN)
     'guardian',
     # Apps del proyecto
     'administracion',
     'online',
     'documentales',
     'pagos',
-    'api',
 ]
 
 # Middleware
@@ -212,6 +214,27 @@ SPECTACULAR_SETTINGS = {
     'VERSION': '1.0.0',
     'SERVE_INCLUDE_SCHEMA': False,
     'COMPONENT_SPLIT_REQUEST': True,
+    'SWAGGER_UI_DIST': 'SIDECAR',
+    'SWAGGER_UI_FAVICON_HREF': 'SIDECAR',
+    'REDOC_DIST': 'SIDECAR',
+    'SWAGGER_UI_SETTINGS': {
+        'deepLinking': True,
+        'persistAuthorization': True,  # el token JWT se mantiene al recargar
+        'displayRequestDuration': True,
+        'docExpansion': 'list',
+        'filter': True,
+        'tryItOutEnabled': True,
+        'defaultModelsExpandDepth': 0,
+    },
+    # Orden y descripción de las secciones en Swagger
+    'TAGS': [
+        {'name': 'Autenticación', 'description': 'Registro y tokens JWT (Simple JWT)'},
+        {'name': 'Documentales', 'description': 'Catálogo National Geographic'},
+        {'name': 'Reseñas', 'description': 'Opiniones de los usuarios (permisos por objeto con Guardian)'},
+        {'name': 'Call center', 'description': 'Consultas y respuestas (permisos por objeto con Guardian)'},
+        {'name': 'Pagos Webpay', 'description': 'Suscripción pagada con Webpay Plus (Transbank)'},
+        {'name': 'Usuarios', 'description': 'Solo personal del call center'},
+    ],
     'ENUM_NAME_OVERRIDES': {
         'TemaEnum': 'documentales.models.Documental.TEMA_OPCIONES',
     },

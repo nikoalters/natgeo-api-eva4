@@ -1,0 +1,13 @@
+{% extends "drf_spectacular/redoc.html" %}
+{% load static %}
+
+{% block head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'api/natgeo-api.css' %}">
+{% endblock head %}
+
+{% block body %}
+{% include "api/barra_api.html" with seccion="redoc" %}
+{{ block.super }}
+{% endblock body %}

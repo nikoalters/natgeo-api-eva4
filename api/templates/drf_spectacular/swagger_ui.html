@@ -1,0 +1,20 @@
+{% extends "drf_spectacular/swagger_ui.html" %}
+{% load static %}
+{# Swagger UI con la identidad National Geographic del proyecto #}
+
+{% block head %}
+{{ block.super }}
+<link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
+<link rel="stylesheet" href="{% static 'api/natgeo-api.css' %}">
+<link rel="stylesheet" href="{% static 'api/swagger-natgeo.css' %}">
+{% endblock head %}
+
+{% block body %}
+{% include "api/barra_api.html" with seccion="swagger" %}
+<div class="SwaggerAyuda">
+    <i class="fas fa-key"></i>
+    <span>Para probar endpoints protegidos: ejecute <code>POST /api/auth/token/</code>, copie el <code>access</code>
+    y péguelo en <strong>Authorize</strong> (sin escribir "Bearer").</span>
+</div>
+{{ block.super }}
+{% endblock body %}

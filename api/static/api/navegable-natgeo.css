@@ -1,0 +1,54 @@
+/* API navegable de Django REST Framework con el tema National Geographic */
+body { background: var(--ng-fondo); font-family: "DM Sans", sans-serif; color: var(--ng-texto); }
+body .wrapper .container, body > .wrapper > .container { max-width: 1160px; }
+.wrapper { padding-top: 0; margin: 0; }  /* DRF usa margin:-60px para su navbar fija */
+body a { color: #7a5a00; }
+body a:hover { color: var(--ng-negro); }
+
+.SesionApi { background: #fff; border-bottom: 1px solid var(--ng-borde); font-size: 13px; }
+.SesionApi .container { display: flex; align-items: center; justify-content: space-between; padding-top: 8px; padding-bottom: 8px; }
+.SesionApi i { color: var(--ng-amarillo-oscuro); margin-right: 4px; }
+.SesionApi a, .SesionApi .dropdown-toggle { color: var(--ng-negro); font-weight: 700; }
+.SesionApi ul, .SesionApi li { list-style: none; display: inline; margin: 0; padding: 0; }
+.SesionApi .dropdown-menu { display: none; }
+.SesionApi .dropdown.open .dropdown-menu { display: block; position: absolute; right: 30px; }
+
+.breadcrumb {
+    margin-top: 22px; background: transparent; padding: 0; font-family: "Poppins", sans-serif; font-size: 13px;
+}
+.breadcrumb > li + li:before { color: #b5b5b0; }
+.breadcrumb a { color: var(--ng-gris); }
+.breadcrumb > .active a { color: var(--ng-negro); font-weight: 600; }
+
+.page-header { border-bottom: 3px solid var(--ng-amarillo); padding-bottom: 10px; margin-top: 10px; }
+.page-header h1 { font-family: "Poppins", sans-serif; font-weight: 700; font-size: 32px; color: var(--ng-negro); }
+.description { color: var(--ng-gris); font-size: 15px; }
+.description p { margin-bottom: 6px; }
+
+.request-info pre, .response-info pre {
+    background: #fff; border: 1px solid var(--ng-borde); border-radius: 8px;
+    font-family: var(--ng-mono); font-size: 13px;
+}
+.response-info pre { background: var(--ng-negro); color: #e8e8e8; border: none; border-left: 5px solid var(--ng-amarillo); }
+.response-info pre .meta, .response-info pre b { color: var(--ng-amarillo); }
+.response-info pre a { color: #8ecbff; }
+.response-info pre .str { color: #a5e3a1; }
+.response-info pre .lit { color: #ffb86c; }
+.response-info pre .pun, .response-info pre .pln { color: #e8e8e8; }
+
+.btn-primary, .btn-primary:focus {
+    background: var(--ng-amarillo); border-color: var(--ng-amarillo-oscuro); color: var(--ng-negro); font-weight: 700;
+}
+.btn-primary:hover, .btn-primary:active { background: var(--ng-amarillo-oscuro); border-color: var(--ng-amarillo-oscuro); color: var(--ng-negro); }
+.btn-default { border-color: var(--ng-borde); }
+.btn-info, .btn-info:hover { background: var(--ng-negro); border-color: var(--ng-negro); }
+.btn-danger { background: var(--m-delete); }
+
+.well, .tabs-wrap + .well, .tab-content .well {
+    background: #fff; border: 1px solid var(--ng-borde); box-shadow: var(--ng-sombra); border-radius: 0 0 8px 8px;
+}
+.nav-tabs > li.active > a { border-top: 3px solid var(--ng-amarillo); font-weight: 700; }
+.form-control { border-radius: 6px; }
+.form-control:focus { border-color: var(--ng-amarillo); box-shadow: 0 0 0 3px rgba(255, 206, 0, .25); }
+.pagination > .active > a { background: var(--ng-negro); border-color: var(--ng-negro); }
+.pagination > li > a { color: var(--ng-negro); }

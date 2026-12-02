@@ -1,0 +1,40 @@
+/* Ajustes de Swagger UI al tema National Geographic */
+body { background: var(--ng-fondo) !important; }
+.swagger-ui { font-family: "DM Sans", sans-serif; }
+.swagger-ui .topbar { display: none; }
+.swagger-ui .wrapper { max-width: 1200px; }
+.swagger-ui .info { margin: 30px 0 20px; }
+.swagger-ui .info .title { font-family: "Poppins", sans-serif; font-weight: 700; color: var(--ng-negro); }
+.swagger-ui .info .title small { background: var(--ng-negro); }
+.swagger-ui .info .title small.version-stamp { background: var(--ng-amarillo); }
+.swagger-ui .info .title small.version-stamp pre { color: var(--ng-negro); }
+.swagger-ui .scheme-container {
+    background: #fff; box-shadow: var(--ng-sombra); border-top: 4px solid var(--ng-amarillo);
+}
+.swagger-ui .btn.authorize { color: var(--ng-negro); border-color: var(--ng-negro); background: var(--ng-amarillo); font-weight: 700; }
+.swagger-ui .btn.authorize svg { fill: var(--ng-negro); }
+.swagger-ui .btn.execute { background: var(--ng-negro); border-color: var(--ng-negro); }
+.swagger-ui .opblock-tag { font-family: "Poppins", sans-serif; border-bottom: 1px solid var(--ng-borde); }
+.swagger-ui .opblock-tag:hover { background: rgba(255, 206, 0, .08); }
+.swagger-ui .opblock { border-radius: 8px; box-shadow: none; }
+.swagger-ui .opblock .opblock-summary-method { font-family: var(--ng-mono); border-radius: 5px; }
+.swagger-ui .opblock.opblock-get .opblock-summary-method { background: var(--m-get); }
+.swagger-ui .opblock.opblock-get { border-color: var(--m-get); background: rgba(26,127,55,.05); }
+.swagger-ui .opblock.opblock-post .opblock-summary-method { background: var(--m-post); }
+.swagger-ui .opblock.opblock-post { border-color: var(--m-post); background: rgba(176,125,0,.06); }
+.swagger-ui .opblock.opblock-put .opblock-summary-method { background: var(--m-put); }
+.swagger-ui .opblock.opblock-put { border-color: var(--m-put); background: rgba(37,99,235,.05); }
+.swagger-ui .opblock.opblock-patch .opblock-summary-method { background: var(--m-patch); }
+.swagger-ui .opblock.opblock-patch { border-color: var(--m-patch); background: rgba(124,58,237,.05); }
+.swagger-ui .opblock.opblock-delete .opblock-summary-method { background: var(--m-delete); }
+.swagger-ui .opblock.opblock-delete { border-color: var(--m-delete); background: rgba(198,40,40,.05); }
+.swagger-ui .filter-container .operation-filter-input { border: 1px solid var(--ng-borde); border-radius: 6px; }
+
+.SwaggerAyuda {
+    max-width: 1160px; margin: 20px auto 0; padding: 12px 18px;
+    display: flex; gap: 12px; align-items: center;
+    background: #fff8d6; border-left: 5px solid var(--ng-amarillo); border-radius: 6px;
+    font-family: "DM Sans", sans-serif; font-size: 14px; color: var(--ng-texto);
+}
+.SwaggerAyuda code { font-family: var(--ng-mono); background: rgba(0,0,0,.06); padding: 1px 5px; border-radius: 4px; }
+.SwaggerAyuda i { color: var(--ng-amarillo-oscuro); font-size: 18px; }

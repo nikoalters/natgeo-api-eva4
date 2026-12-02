@@ -56,6 +56,16 @@ class Pago(models.Model):
     def __str__(self):
         return f'{self.orden_compra} - {self.usuario} - {self.get_estado_display()}'
 
+    TIPOS_PAGO = {
+        'VD': 'Débito', 'VN': 'Crédito', 'VC': 'Crédito en cuotas',
+        'SI': '3 cuotas sin interés', 'S2': '2 cuotas sin interés',
+        'NC': 'Cuotas sin interés', 'VP': 'Prepago',
+    }
+
+    @property
+    def tipo_pago_nombre(self):
+        return self.TIPOS_PAGO.get(self.tipo_pago, self.tipo_pago)
+
     @property
     def nombre_plan(self):
         return self.PLANES[self.plan][0]

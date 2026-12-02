@@ -32,6 +32,19 @@ from .serializers import (
 )
 
 
+class NombreEnEspanolMixin:
+    """Títulos en español en la API navegable (en vez de "Documental List")."""
+
+    nombre = ''
+
+    def get_view_name(self):
+        if getattr(self, 'name', None):  # acciones con nombre propio
+            return self.name
+        if getattr(self, 'suffix', None) == 'Instance':
+            return f'{self.nombre} · detalle'
+        return self.nombre or super().get_view_name()
+
+
 # ---------------------------------------------------------------------------
 # Autenticación (Simple JWT entrega /token/ y /token/refresh/ en urls.py)
 # ---------------------------------------------------------------------------
@@ -94,9 +107,11 @@ class LogoutView(APIView):
     ]),
 )
 @extend_schema(tags=['Documentales'])
-class DocumentalViewSet(viewsets.ModelViewSet):
+class DocumentalViewSet(NombreEnEspanolMixin, viewsets.ModelViewSet):
     """Catálogo National Geographic. Lectura pública; crear, editar y borrar
     requiere permisos de modelo (administrador)."""
+
+    nombre = 'Documentales'
 
     serializer_class = DocumentalSerializer
     permission_classes = [EsAdminOSoloLectura]
@@ -112,7 +127,7 @@ class DocumentalViewSet(viewsets.ModelViewSet):
         )
 
     @extend_schema(responses=ResenaSerializer(many=True))
-    @action(detail=True, methods=['get'], pagination_class=None)
+    @action(detail=True, methods=['get'], pagination_class=None, name='Reseñas del documental')
     def resenas(self, request, pk=None):
         """Reseñas de un documental."""
         resenas = self.get_object().resenas.select_related('usuario', 'documental').order_by('-fecha')
@@ -120,9 +135,11 @@ class DocumentalViewSet(viewsets.ModelViewSet):
 
 
 @extend_schema(tags=['Reseñas'])
-class ResenaViewSet(viewsets.ModelViewSet):
+class ResenaViewSet(NombreEnEspanolMixin, viewsets.ModelViewSet):
     """Reseñas. Cualquiera las lee; para publicar hay que iniciar sesión.
     Editar o borrar: solo el autor (permiso de Guardian sobre la reseña)."""
+
+    nombre = 'Reseñas'
 
     serializer_class = ResenaSerializer
     permission_classes = [ResenaPermiso]
@@ -136,7 +153,7 @@ class ResenaViewSet(viewsets.ModelViewSet):
         serializer.save(usuario=self.request.user)
 
     @extend_schema(responses=ResenaSerializer(many=True))
-    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated])
+    @action(detail=False, methods=['get'], permission_classes=[permissions.IsAuthenticated], name='Mis reseñas editables')
     def mias(self, request):
         """Reseñas que el usuario puede editar, según Django Guardian."""
         resenas = get_objects_for_user(
@@ -151,7 +168,7 @@ class ResenaViewSet(viewsets.ModelViewSet):
 # Call center
 # ---------------------------------------------------------------------------
 @extend_schema(tags=['Call center'])
-class ConsultaViewSet(viewsets.ModelViewSet):
+class ConsultaViewSet(NombreEnEspanolMixin, viewsets.ModelViewSet):
     """Consultas (tickets) del call center.
 
     - Cliente: ve y edita solo sus consultas (Guardian: view/change/delete
@@ -160,6 +177,8 @@ class ConsultaViewSet(viewsets.ModelViewSet):
     - Integración: cada consulta puede apuntar a un documental y trae el
       enlace a su ficha.
     """
+
+    nombre = 'Consultas del call center'
 
     permission_classes = [PermisoObjetoGuardian]
     lookup_field = 'idPregunta'  # la clave primaria del modelo se llama así
@@ -193,7 +212,7 @@ class ConsultaViewSet(viewsets.ModelViewSet):
 
     @extend_schema(methods=['get'], responses=RespuestaSerializer(many=True))
     @extend_schema(methods=['post'], request=RespuestaSerializer, responses=RespuestaSerializer)
-    @action(detail=True, methods=['get', 'post'])
+    @action(detail=True, methods=['get', 'post'], name='Conversación de la consulta')
     def respuestas(self, request, idPregunta=None):
         """GET: conversación de la consulta. POST: agregar una respuesta."""
         consulta = self.get_object()  # valida el permiso de Guardian 'view'
@@ -212,8 +231,10 @@ class ConsultaViewSet(viewsets.ModelViewSet):
 
 
 @extend_schema(tags=['Usuarios'])
-class UsuarioViewSet(viewsets.ReadOnlyModelViewSet):
+class UsuarioViewSet(NombreEnEspanolMixin, viewsets.ReadOnlyModelViewSet):
     """Listado de usuarios, solo para el personal del call center."""
+
+    nombre = 'Usuarios'
 
     serializer_class = UsuarioSerializer
     permission_classes = [SoloPersonal]
@@ -226,8 +247,10 @@ class UsuarioViewSet(viewsets.ReadOnlyModelViewSet):
 # Integración externa: Webpay Plus
 # ---------------------------------------------------------------------------
 @extend_schema(tags=['Pagos Webpay'])
-class PagoViewSet(viewsets.ReadOnlyModelViewSet):
+class PagoViewSet(NombreEnEspanolMixin, viewsets.ReadOnlyModelViewSet):
     """Pagos de suscripción. Cada usuario ve solo los suyos (Guardian)."""
+
+    nombre = 'Pagos Webpay'
 
     serializer_class = PagoSerializer
     permission_classes = [PermisoObjetoGuardian]
@@ -243,7 +266,7 @@ class PagoViewSet(viewsets.ReadOnlyModelViewSet):
         return get_objects_for_user(user, 'pagos.view_pago', klass=base, accept_global_perms=False)
 
     @extend_schema(responses={200: {'type': 'array', 'items': {'type': 'object'}}})
-    @action(detail=False, methods=['get'], permission_classes=[permissions.AllowAny], pagination_class=None)
+    @action(detail=False, methods=['get'], permission_classes=[permissions.AllowAny], pagination_class=None, name='Planes de suscripción')
     def planes(self, request):
         """Planes de suscripción disponibles."""
         return Response([
@@ -252,7 +275,7 @@ class PagoViewSet(viewsets.ReadOnlyModelViewSet):
         ])
 
     @extend_schema(request=IniciarPagoSerializer, responses={201: PagoIniciadoSerializer, 502: None})
-    @action(detail=False, methods=['post'], permission_classes=[permissions.IsAuthenticated])
+    @action(detail=False, methods=['post'], permission_classes=[permissions.IsAuthenticated], name='Iniciar pago con Webpay')
     def iniciar(self, request):
         """Crea la transacción en Webpay Plus y devuelve la URL de pago."""
         datos = IniciarPagoSerializer(data=request.data)

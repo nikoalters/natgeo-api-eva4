@@ -349,3 +349,46 @@ class DocumentacionTests(APITestCase):
     def test_swagger_y_schema(self):
         self.assertEqual(self.client.get(reverse('swagger')).status_code, 200)
         self.assertEqual(self.client.get(reverse('schema')).status_code, 200)
+
+
+class PortalYDemoTests(APITestCase):
+    def test_guia_muestra_endpoints(self):
+        r = self.client.get(reverse('api_guia'))
+        self.assertEqual(r.status_code, 200)
+        self.assertContains(r, 'auth/token/')
+        self.assertContains(r, 'Django Guardian')
+
+    def test_api_navegable_con_tema(self):
+        r = self.client.get(reverse('documentales-list'), HTTP_ACCEPT='text/html')
+        self.assertContains(r, 'NatGeo <strong>API</strong>')
+
+    def test_preparar_demo_es_idempotente(self):
+        from django.core.management import call_command
+        with mock.patch.dict('os.environ', {'DEMO_PASSWORD': 'Clave-segura-123'}):
+            Documental.objects.create(titulo='Free Solo', tema='exploracion', clasificacion='TE+7', duracion=100, anio=2018)
+            call_command('preparar_demo', verbosity=0)
+            call_command('preparar_demo', verbosity=0)
+        self.assertEqual(Usuario.objects.filter(usuario__in=['ana_explora', 'beto_explora', 'tecnico_ng']).count(), 3)
+        ana, beto = Usuario.objects.get(usuario='ana_explora'), Usuario.objects.get(usuario='beto_explora')
+        resena = Resena.objects.get(usuario=ana, documental__titulo='Free Solo')
+        self.assertTrue(ana.has_perm('documentales.change_resena', resena))
+        self.assertFalse(beto.has_perm('documentales.change_resena', resena))
+        self.assertEqual(Preguntas.objects.filter(Usuario=ana).count(), 1)
+
+
+class RetornoPrivadoTests(BaseAPITest):
+    @mock.patch('pagos.webpay._transaccion')
+    def test_comprobante_solo_para_el_dueno(self, tx):
+        tx.return_value = transaccion_simulada()
+        self.login_jwt('ana')
+        r = self.client.post(reverse('pagos-iniciar'), {'plan': 'explorador_mensual'}, format='json')
+        token, orden = r.data['token'], r.data['pago']['orden_compra']
+        self.client.post(reverse('webpay_retorno'), {'token_ws': token})
+        # Otro usuario con la orden de compra no ve el comprobante
+        self.client.credentials()
+        self.client.force_login(self.beto, backend='django.contrib.auth.backends.ModelBackend')
+        resp = self.client.get(reverse('webpay_retorno'), {'TBK_ORDEN_COMPRA': orden, 'TBK_ID_SESION': 'x'})
+        self.assertContains(resp, 'No encontramos el pago')
+        self.client.force_login(self.ana, backend='django.contrib.auth.backends.ModelBackend')
+        resp = self.client.get(reverse('webpay_retorno'), {'TBK_ORDEN_COMPRA': orden, 'TBK_ID_SESION': 'x'})
+        self.assertContains(resp, 'Pago aprobado')

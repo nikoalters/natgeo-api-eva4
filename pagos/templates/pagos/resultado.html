@@ -1,48 +1,59 @@
 {% extends "componentes/header.html" %}
 {% load static humanize_clp %}
 
-{% block title %}Resultado del pago{% endblock %}
+{% block title %}Resultado del pago · National Geographic{% endblock %}
 
 {% block links %}
-<link rel="stylesheet" href="{% static 'documentales.css' %}">
-<link rel="stylesheet" href="{% static 'pagos.css' %}">
+<link rel="stylesheet" href="{% static 'pagos.css' %}?v=2">
 {% endblock %}
 
 {% block content %}
-<section class="Catalogo">
+<section class="Resultado">
     {% if pago and pago.estado == 'autorizado' %}
-        <h1 class="TituloNG"><span class="MarcoNG"></span> ¡Pago aprobado!</h1>
-        <p class="EstadoSuscripcion activa"><i class="fas fa-check-circle"></i>
-            Tu suscripción {{ pago.nombre_plan }} está activa hasta el {{ pago.vigente_hasta|date:"d-m-Y" }}.</p>
+        <div class="Resultado-icono ok"><i class="fas fa-check"></i></div>
+        <h1>¡Pago aprobado!</h1>
+        <p>Tu suscripción <strong>{{ pago.nombre_plan }}</strong> está activa hasta el <strong>{{ pago.vigente_hasta|date:"d-m-Y" }}</strong>.
+           Desde ahora tus consultas entran con prioridad alta.</p>
     {% elif pago and pago.estado == 'anulado' %}
-        <h1 class="TituloNG"><span class="MarcoNG"></span> Pago anulado</h1>
-        <p class="EstadoSuscripcion">Cancelaste el pago en Webpay o se agotó el tiempo. No se hizo ningún cargo.</p>
+        <div class="Resultado-icono neutro"><i class="fas fa-undo-alt"></i></div>
+        <h1>Pago anulado</h1>
+        <p>Cancelaste el pago en Webpay o se agotó el tiempo. No se hizo ningún cargo.</p>
     {% elif pago %}
-        <h1 class="TituloNG"><span class="MarcoNG"></span> Pago rechazado</h1>
-        <p class="EstadoSuscripcion error">Transbank no autorizó la transacción. Puedes intentarlo nuevamente.</p>
+        <div class="Resultado-icono error"><i class="fas fa-times"></i></div>
+        <h1>Pago rechazado</h1>
+        <p>Transbank no autorizó la transacción. Puedes intentarlo nuevamente.</p>
     {% else %}
-        <h1 class="TituloNG"><span class="MarcoNG"></span> No se encontró el pago</h1>
-        <p class="EstadoSuscripcion error">No pudimos identificar la transacción.</p>
+        <div class="Resultado-icono error"><i class="fas fa-question"></i></div>
+        <h1>No encontramos el pago</h1>
+        <p>No pudimos identificar la transacción.</p>
     {% endif %}
 
     {% if pago %}
-    <table class="TablaPagos">
-        <tr><th>Orden de compra</th><td>{{ pago.orden_compra }}</td></tr>
-        <tr><th>Plan</th><td>{{ pago.nombre_plan }}</td></tr>
-        <tr><th>Monto</th><td>${{ pago.monto|clp }}</td></tr>
-        <tr><th>Estado</th><td><span class="EstadoPago {{ pago.estado }}">{{ pago.get_estado_display }}</span></td></tr>
-        {% if pago.codigo_autorizacion %}<tr><th>Código de autorización</th><td>{{ pago.codigo_autorizacion }}</td></tr>{% endif %}
-        {% if pago.ultimos_digitos %}<tr><th>Tarjeta</th><td>**** {{ pago.ultimos_digitos }}</td></tr>{% endif %}
-        <tr><th>Fecha</th><td>{{ pago.actualizado|date:"d-m-Y H:i" }}</td></tr>
-    </table>
+    <div class="Comprobante">
+        <div class="Comprobante-cabecera">
+            <span><span class="MarcoNG"></span> Comprobante</span>
+            <span class="EstadoPago {{ pago.estado }}">{{ pago.get_estado_display }}</span>
+        </div>
+        <dl>
+            <dt>Orden de compra</dt><dd><code>{{ pago.orden_compra }}</code></dd>
+            <dt>Plan</dt><dd>{{ pago.nombre_plan }}</dd>
+            <dt>Monto</dt><dd class="Comprobante-monto">${{ pago.monto|clp }}</dd>
+            {% if pago.codigo_autorizacion %}<dt>Código de autorización</dt><dd><code>{{ pago.codigo_autorizacion }}</code></dd>{% endif %}
+            {% if pago.ultimos_digitos %}<dt>Tarjeta</dt><dd>**** **** **** {{ pago.ultimos_digitos }}</dd>{% endif %}
+            {% if pago.tipo_pago %}<dt>Tipo de pago</dt><dd>{{ pago.tipo_pago_nombre }}{% if pago.cuotas %} · {{ pago.cuotas }} cuotas{% endif %}</dd>{% endif %}
+            <dt>Fecha</dt><dd>{{ pago.actualizado|date:"d-m-Y H:i" }}</dd>
+        </dl>
+        <p class="Comprobante-pie"><i class="fas fa-shield-alt"></i> Procesado con Webpay Plus · Transbank (ambiente de integración)</p>
+    </div>
     {% endif %}
 
-    <p style="margin-top: 20px;">
+    <div class="Resultado-botones">
         {% if user.is_authenticated %}
-        <a class="BtnNG" href="{% url 'suscripcion' %}"><i class="fas fa-arrow-left"></i> Volver a mi suscripción</a>
+        <a class="SusBoton" href="{% url 'suscripcion' %}"><i class="fas fa-arrow-left"></i> Volver a mi suscripción</a>
+        <a class="SusBoton secundario" href="/Inicio/{{ user.id }}/"><i class="fas fa-headset"></i> Ir al call center</a>
         {% else %}
-        <a class="BtnNG" href="{% url 'Login' %}"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
+        <a class="SusBoton" href="{% url 'Login' %}"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
         {% endif %}
-    </p>
+    </div>
 </section>
 {% endblock %}
