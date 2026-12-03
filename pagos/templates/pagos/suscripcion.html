@@ -19,7 +19,7 @@
         {% if activa %}
             <i class="fas fa-check-circle"></i>
             <div>
-                <strong>Suscripción activa</strong>
+                <strong>Suscripción activa {% include "pagos/insignia.html" %}</strong>
                 <span>Vigente hasta el {{ vigente_hasta|date:"d \d\e F \d\e Y" }}</span>
             </div>
         {% else %}

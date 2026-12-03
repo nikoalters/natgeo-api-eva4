@@ -1,0 +1,31 @@
+/* Insignia premium "Explorador Plus": dorado metálico con brillo animado */
+.InsigniaPlus {
+    position: relative; overflow: hidden; isolation: isolate;
+    display: inline-flex; align-items: center; gap: 6px; vertical-align: middle;
+    padding: 4px 11px 4px 9px; border-radius: 999px;
+    font-family: "Poppins", sans-serif; font-size: 11.5px; font-weight: 600; letter-spacing: .4px;
+    color: #2b1d00; white-space: nowrap;
+    background: linear-gradient(120deg, #b8862b 0%, #f6d77a 22%, #fff4c4 38%, #e2b04a 55%, #a8741a 78%, #f1cf6e 100%);
+    border: 1px solid rgba(255, 236, 170, .9);
+    box-shadow: 0 0 0 1px rgba(120, 80, 0, .35), 0 4px 14px rgba(230, 180, 60, .35), inset 0 1px 0 rgba(255, 255, 255, .7);
+    text-shadow: 0 1px 0 rgba(255, 245, 200, .6);
+}
+.InsigniaPlus b { font-weight: 800; letter-spacing: .8px; text-transform: uppercase; font-size: .92em; }
+.InsigniaPlus i { font-size: .95em; color: #5a3c00; filter: drop-shadow(0 1px 0 rgba(255, 240, 190, .8)); }
+.InsigniaPlus::after {
+    content: ""; position: absolute; inset: -2px auto -2px -60%; width: 45%; z-index: -1;
+    background: linear-gradient(100deg, transparent 0%, rgba(255, 255, 255, .85) 50%, transparent 100%);
+    transform: skewX(-20deg); animation: brilloPlus 3.2s ease-in-out infinite;
+}
+@keyframes brilloPlus { 0%, 55% { left: -60%; } 100% { left: 130%; } }
+@media (prefers-reduced-motion: reduce) { .InsigniaPlus::after { animation: none; } }
+
+.InsigniaPlus.grande { font-size: 14px; padding: 7px 16px 7px 13px; gap: 8px; }
+.InsigniaPlus.grande i { font-size: 1.05em; }
+
+/* Tarjeta de beneficios en el call center */
+.CCPlus {
+    display: flex; align-items: center; gap: 14px; margin-top: 14px; padding: 10px 14px;
+    border-radius: 12px; background: linear-gradient(120deg, rgba(246, 215, 122, .14), rgba(168, 116, 26, .10));
+    border: 1px solid rgba(241, 207, 110, .35); color: #f3e2b0; font-size: 13.5px;
+}

@@ -1,5 +1,5 @@
 {% extends "componentes/header.html" %}
-{% load static %}
+{% load static suscripcion_tags %}
 
 {% block title %}Administración{% endblock %}
 
@@ -31,7 +31,7 @@
                 {% for pregunta in Preguntas %}
                 <tr>
                     <td>{{ pregunta.Titulo }}</td>
-                    <td>{{ pregunta.Usuario.usuario }}<br><small>{{ pregunta.Usuario.get_perfil_display }}</small></td>
+                    <td>{{ pregunta.Usuario.usuario }}{% if pregunta.Usuario|es_suscriptor %}<br>{% include "pagos/insignia.html" %}{% endif %}<br><small>{{ pregunta.Usuario.get_perfil_display }}</small></td>
                     <td>{{ pregunta.Fecha_creacion|date:"d/m/Y H:i" }}</td>
                     <td>{{ pregunta.get_Estado_display }}</td>
                     <td>{{ pregunta.get_Prioridad_display }}</td>

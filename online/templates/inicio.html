@@ -20,12 +20,15 @@
     <section class="CCSaludo">
         <div>
             <p class="CCSaludo-sobre">Tu centro de atención</p>
-            <h1>Hola, {{ user.nombre|default:user.usuario }}</h1>
+            <h1>Hola, {{ user.nombre|default:user.usuario }} {% if es_suscriptor %}{% include "pagos/insignia.html" with tamano="grande" %}{% endif %}</h1>
             <p>Escribe tu consulta y sigue sus respuestas desde el historial.</p>
+            {% if es_suscriptor %}
+            <div class="CCPlus"><i class="fas fa-bolt"></i> Tus consultas se atienden con <strong>prioridad alta</strong> hasta el {{ suscripcion_hasta|date:"d \d\e F \d\e Y" }}.</div>
+            {% endif %}
         </div>
         <div class="CCSaludo-botones">
             <a href="{% url 'documentales_lista' %}"><i class="fas fa-film"></i> Documentales</a>
-            <a href="{% url 'suscripcion' %}"><i class="fas fa-bolt"></i> Suscripción</a>
+            <a href="{% url 'suscripcion' %}"><i class="fas fa-{% if es_suscriptor %}crown{% else %}bolt{% endif %}"></i> {% if es_suscriptor %}Mi suscripción{% else %}Hazte Plus{% endif %}</a>
         </div>
     </section>
     <div class="MainTodo">

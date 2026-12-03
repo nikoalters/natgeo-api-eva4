@@ -7,6 +7,7 @@
     <!-- Íconos locales (no dependen de internet durante la presentación) -->
     <link rel="stylesheet" href="{% static 'fontawesome/css/all.min.css' %}">
     <link rel="stylesheet" href="{% static 'estiloHeader.css' %}?v=20261116-natgeo">
+    <link rel="stylesheet" href="{% static 'insignia.css' %}?v=1">
     <title>{% block title %}Call Center National Geographic{% endblock %}</title>
     {% block links %}{% endblock %}
 </head>
@@ -39,12 +40,14 @@
             <ul>
                 {% if user.is_authenticated %}
                     <li>
-                        <span style="color: white; margin-right: 15px;">
+                        <span style="color: white; margin-right: 15px; display: inline-flex; align-items: center; gap: 6px; white-space: nowrap;">
                             <i class="fas fa-user"></i> {{ user.usuario }}
                             {% if user.admin %}
                                 <span style="background: #FFCE00; color: #111; padding: 2px 5px; border-radius: 3px; font-size: 0.8em; margin-left: 5px;">Admin</span>
                             {% elif user.tecnico %}
                                 <span style="background: #e9e6dc; color: #111; padding: 2px 5px; border-radius: 3px; font-size: 0.8em; margin-left: 5px;">Técnico</span>
+                            {% elif es_suscriptor %}
+                                <a href="{% url 'suscripcion' %}" style="margin-left: 4px; text-decoration: none; display: inline-flex;">{% include "pagos/insignia.html" %}</a>
                             {% endif %}
                         </span>
                     </li>
