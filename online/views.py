@@ -19,7 +19,21 @@ def Index(request):
     """
     Página principal del sitio
     """
-    return render(request, "index.html")
+    from django.db.models import Avg, Count
+    from documentales.models import Resena
+
+    # Documentales mejor evaluados para la portada (los sin reseñas al final)
+    destacados = (
+        Documental.objects.filter(disponibilidad='disponible')
+        .annotate(promedio=Avg('resenas__puntuacion'), total=Count('resenas'))
+        .order_by('-total', '-promedio', 'titulo')[:3]
+    )
+    return render(request, "index.html", {
+        'destacados': destacados,
+        'total_documentales': Documental.objects.count(),
+        'total_temas': len(Documental.TEMA_OPCIONES),
+        'total_resenas': Resena.objects.count(),
+    })
 
 # Vista para logout personalizada
 @require_POST

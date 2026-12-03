@@ -1,51 +1,130 @@
 {% extends "componentes/header.html" %}
-<!DOCTYPE html>
 {% load static %}
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    <link rel="stylesheet" href="{% static 'estiloHeader.css' %}">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>{% block title %}Inicio{% endblock %}</title>
-</head>
+{% block title %}Call Center National Geographic{% endblock %}
 
-<body>
-    {% block content %}
-    {% if user.is_authenticated %}
-    {% if user.admin  or user.tecnico %}
+{% block links %}
+<link rel="stylesheet" href="{% static 'portada.css' %}?v=2">
+{% endblock %}
+
+{% block content %}
+{% if user.is_authenticated %}
+    {% if user.admin or user.tecnico %}
     <script>window.location.href = '/Administracion/';</script>
+    {% else %}
+    <script>window.location.href = '/Inicio/{{ user.id }}/';</script>
     {% endif %}
-    <script>window.location.href = '/Inicio/{{ user.id }}';</script>
-    {% endif %}
-    <div class="Banner">
-        <div class="contLeft"></div>
-        <div class="contRight">
-            <h1>Centro de Atención National Geographic</h1>
-            <p>Resolvemos tus consultas sobre documentales de ciencia, naturaleza y exploración,
-                contenido educativo y acceso a nuestros servicios digitales.</p>
-            <div class="contBtn">
-                <button id="btnIngresar" onclick="window.location.href = '/Login/'">Ingresar</button>
-            </div>
-        </div>
-    </div>
-    <div class="mainCard">
-        <div class="iCard"></div>
-        <div class="dCard">
-            <h1>Explora y pregunta</h1>
-            <p>Revisa el <a href="{% url 'documentales_lista' %}">catálogo de documentales</a> y, desde la ficha de
-                cada título, crea una consulta para nuestros agentes.</p>
-        </div>
-    </div>
-    <div class="finalBody">
-        <h1>Comunícate con nosotros</h1>
-        <p>Escríbenos y nuestro equipo te ayudará a seguir explorando el planeta.</p>
-        <div class="contBtn" style="margin-top: 65px;">
-            <button id="btnIngresar" onclick="window.location.href = '/Login/'">Ingresar</button>
-        </div>
-    </div>
-    {% endblock %}
-</body>
+{% endif %}
 
-</html>
+<!-- Portada -->
+<section class="PHero">
+    <div class="PHero-texto">
+        <p class="PEtiqueta"><span class="PMarco"></span> Centro de atención · National Geographic</p>
+        <h1>Explora el planeta.<br><span>Nosotros resolvemos tus dudas.</span></h1>
+        <p class="PHero-lead">Consultas sobre documentales de ciencia, naturaleza y exploración, contenido educativo
+            y acceso a nuestros servicios digitales, atendidas por agentes reales.</p>
+        <div class="PHero-botones">
+            <a class="PBtn PBtn-amarillo" href="{% url 'documentales_lista' %}"><i class="fas fa-film"></i> Ver documentales</a>
+            <a class="PBtn PBtn-borde" href="{% url 'Login' %}"><i class="fas fa-sign-in-alt"></i> Ingresar</a>
+        </div>
+        <p class="PHero-dev"><i class="fas fa-code"></i> ¿Eres desarrollador? Revisa nuestra <a href="{% url 'api_guia' %}">API REST</a>.</p>
+    </div>
+    <div class="PHero-imagen">
+        <img src="{% static 'img/portada-exploracion.svg' %}" alt="Ilustración de un explorador en la cima de una montaña">
+    </div>
+</section>
+
+<!-- Cifras -->
+<section class="PCifras">
+    <div><strong>{{ total_documentales }}</strong><span>documentales en el catálogo</span></div>
+    <div><strong>{{ total_temas }}</strong><span>temas: naturaleza, ciencia, exploración, océanos e historia</span></div>
+    <div><strong>{{ total_resenas }}</strong><span>reseñas de exploradores</span></div>
+    <div><strong><i class="fas fa-bolt"></i></strong><span>prioridad alta para suscriptores</span></div>
+</section>
+
+<!-- Cómo funciona -->
+<section class="PSeccion">
+    <p class="PSobre">Cómo funciona</p>
+    <h2 class="PTitulo">De la curiosidad a la respuesta en tres pasos</h2>
+    <div class="PPasos">
+        <article class="PPaso">
+            <span class="PPaso-num">1</span>
+            <i class="fas fa-compass"></i>
+            <h3>Explora el catálogo</h3>
+            <p>Busca por título o filtra por tema y disponibilidad. Cada documental tiene su ficha con sinopsis y reseñas.</p>
+        </article>
+        <article class="PPaso">
+            <span class="PPaso-num">2</span>
+            <i class="fas fa-comment-dots"></i>
+            <h3>Haz tu consulta</h3>
+            <p>Desde la ficha creas una consulta ligada a ese documental. También puedes preguntar sobre contenido educativo o acceso.</p>
+        </article>
+        <article class="PPaso">
+            <span class="PPaso-num">3</span>
+            <i class="fas fa-headset"></i>
+            <h3>Un agente te responde</h3>
+            <p>Sigue la conversación en tu historial. Desde la respuesta vuelves directo a la ficha del documental.</p>
+        </article>
+    </div>
+</section>
+
+<!-- Documentales destacados -->
+{% if destacados %}
+<section class="PSeccion PSeccion-gris">
+    <div class="PCabecera">
+        <div>
+            <p class="PSobre">Destacados</p>
+            <h2 class="PTitulo">Lo que más comentan nuestros exploradores</h2>
+        </div>
+        <a class="PEnlace" href="{% url 'documentales_lista' %}">Ver todo el catálogo <i class="fas fa-arrow-right"></i></a>
+    </div>
+    <div class="PDocs">
+        {% for doc in destacados %}
+        <a class="PDoc" href="{% url 'documental_detalle' doc.id %}">
+            <div class="PDoc-imagen">
+                {% if doc.imagen %}<img src="{{ doc.imagen.url }}" alt="{{ doc.titulo }}">{% else %}<i class="fas {{ doc.icono }}"></i>{% endif %}
+                <span class="PDoc-tema">{{ doc.get_tema_display }}</span>
+            </div>
+            <div class="PDoc-cuerpo">
+                <h3>{{ doc.titulo }}</h3>
+                <p>{{ doc.sinopsis|truncatechars:95 }}</p>
+                <div class="PDoc-pie">
+                    <span>{{ doc.anio }} · {{ doc.duracion }} min</span>
+                    {% if doc.promedio %}<span class="PDoc-nota"><i class="fas fa-star"></i> {{ doc.promedio|floatformat:1 }}</span>{% endif %}
+                </div>
+            </div>
+        </a>
+        {% endfor %}
+    </div>
+</section>
+{% endif %}
+
+<!-- Suscripción -->
+<section class="PSeccion">
+    <div class="PSus">
+        <img src="{% static 'img/portada-oceano.svg' %}" alt="Ilustración de una ballena en el océano">
+        <div class="PSus-texto">
+            <p class="PSobre">Suscripción Explorador</p>
+            <h2 class="PTitulo">Te atendemos primero</h2>
+            <p>Los suscriptores tienen <strong>prioridad alta</strong> en todas sus consultas. El pago es seguro con
+                <strong>Webpay Plus</strong> de Transbank, desde $4.990 al mes.</p>
+            <ul>
+                <li><i class="fas fa-check"></i> Prioridad alta en el call center</li>
+                <li><i class="fas fa-check"></i> Plan mensual o anual (ahorra 17 %)</li>
+                <li><i class="fas fa-check"></i> Pago con débito o crédito vía Webpay</li>
+            </ul>
+            <a class="PBtn PBtn-negro" href="{% url 'suscripcion' %}"><i class="fas fa-credit-card"></i> Conocer los planes</a>
+        </div>
+    </div>
+</section>
+
+<!-- Llamado final -->
+<section class="PFinal">
+    <h2>¿Listo para explorar?</h2>
+    <p>Crea tu cuenta gratis y haz tu primera consulta hoy.</p>
+    <div class="PHero-botones">
+        <a class="PBtn PBtn-negro" href="{% url 'Register' %}"><i class="fas fa-user-plus"></i> Crear cuenta</a>
+        <a class="PBtn PBtn-borde-negro" href="{% url 'Login' %}">Ya tengo cuenta</a>
+    </div>
+</section>
+{% endblock %}

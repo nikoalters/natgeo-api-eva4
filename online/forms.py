@@ -4,20 +4,20 @@ from online.models import Usuario, Preguntas, Respuesta
 class RegisterForm(forms.ModelForm):
     password = forms.CharField(
         label='',
-        widget=forms.PasswordInput(attrs={'placeholder': 'Contraseña'})
+        widget=forms.PasswordInput(attrs={'placeholder': 'Mínimo 8 caracteres'})
     )
     password_2 = forms.CharField(
         label='',
-        widget=forms.PasswordInput(attrs={'placeholder': 'Confirmar contraseña'})
+        widget=forms.PasswordInput(attrs={'placeholder': 'Repite la contraseña'})
     )
 
     class Meta:
         model = Usuario
         fields = ['usuario', 'correo', 'rut', 'perfil', 'tema_favorito']
         widgets = {
-            'correo': forms.EmailInput(attrs={'placeholder': 'Ingrese su correo'}),
-            'usuario': forms.TextInput(attrs={'placeholder': 'Ingrese su usuario'}),
-            'rut': forms.TextInput(attrs={'placeholder': 'Ingrese su rut'})
+            'correo': forms.EmailInput(attrs={'placeholder': 'nombre@correo.cl'}),
+            'usuario': forms.TextInput(attrs={'placeholder': 'explorador1'}),
+            'rut': forms.TextInput(attrs={'placeholder': '12.345.678-9'})
         }
 
     def clean_correo(self):
@@ -59,12 +59,12 @@ class LoginForm(forms.Form):
     Usuario = forms.CharField(
         label='',
         max_length=63,
-        widget=forms.TextInput(attrs={'placeholder': 'Ingrese su usuario'})
+        widget=forms.TextInput(attrs={'placeholder': 'Tu usuario', 'autocomplete': 'username'})
     )
     password = forms.CharField(
         label='',
         max_length=63,
-        widget=forms.PasswordInput(attrs={'placeholder': 'Ingrese su contraseña'})
+        widget=forms.PasswordInput(attrs={'placeholder': 'Tu contraseña', 'autocomplete': 'current-password'})
     )
     remember_me = forms.BooleanField(
         label='Recordar contraseña',
@@ -78,6 +78,7 @@ class PreguntasForm(forms.ModelForm):
         # así el cliente no puede elegirlo ni cambiarlo.
         fields = ['Titulo', 'Pregunta', 'Documental', 'Prioridad', 'Categoria', 'Usuario', 'Fecha_creacion']
         labels = {
+            'Titulo': 'Título',
             'Categoria': 'Categoría',
             'Documental': 'Documental relacionado (opcional)',
         }

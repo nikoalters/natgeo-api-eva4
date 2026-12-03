@@ -1,30 +1,91 @@
 {% extends "componentes/header.html" %}
 {% load static %}
-{% block links%}
-<link rel="stylesheet" href="{% static 'register.css' %}">
+
+{% block title %}Crear cuenta · NatGeo Call Center{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'portada.css' %}?v=2">
 {% endblock %}
-{% block title %}Registrarse{% endblock %}
 
 {% block content %}
-<div class="MainRegister">
-    {% if user.is_authenticated %}
-    <script>window.location.href = '/Inicio/';</script>
-    {% else %}
-    <h2>Registrarse</h2>
-    <form id="Formulario" method="POST">
-        {{form}}
-        {% csrf_token %}
-        <input value="Registrarse" type="submit">
-    </form>
-    <p>¿Ya tienes cuenta? <a href="/Login/">Ingresa ya!</a></p>
-    {% endif %}
-</div>
+{% if user.is_authenticated %}
+<script>window.location.href = '/Inicio/{{ user.id }}/';</script>
+{% else %}
+<section class="Auth">
+    <div class="Auth-tarjeta">
+        <aside class="Auth-lado">
+            <img class="sin-borde" src="{% static 'img/portada-oceano.svg' %}" alt="Ilustración de una ballena en el océano">
+            <h2>Únete a la comunidad<br><span>de exploradores.</span></h2>
+            <ul>
+                <li><i class="fas fa-check"></i> Cuenta gratuita</li>
+                <li><i class="fas fa-star"></i> Reseña tus documentales favoritos</li>
+                <li><i class="fas fa-compass"></i> Recomendaciones según tu tema favorito</li>
+            </ul>
+        </aside>
+
+        <div class="Auth-form">
+            <h1>Crear cuenta</h1>
+            <p class="Auth-sub">Completa tus datos para empezar a explorar.</p>
+
+            {% if form.non_field_errors %}
+            <div class="Auth-alerta"><i class="fas fa-exclamation-circle"></i> {{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <form id="Formulario" method="POST" novalidate>
+                {% csrf_token %}
+                <div class="Campos-dobles">
+                    <div class="Campo">
+                        <label for="{{ form.usuario.id_for_label }}">Usuario</label>
+                        {{ form.usuario }}
+                        {% if form.usuario.errors %}<div class="Campo-error">{{ form.usuario.errors }}</div>{% endif %}
+                    </div>
+                    <div class="Campo">
+                        <label for="{{ form.rut.id_for_label }}">RUT</label>
+                        {{ form.rut }}
+                        {% if form.rut.errors %}<div class="Campo-error">{{ form.rut.errors }}</div>{% endif %}
+                    </div>
+                </div>
+                <div class="Campo">
+                    <label for="{{ form.correo.id_for_label }}">Correo</label>
+                    {{ form.correo }}
+                    {% if form.correo.errors %}<div class="Campo-error">{{ form.correo.errors }}</div>{% endif %}
+                </div>
+                <div>
+                    <div class="Campo">
+                        <label for="{{ form.perfil.id_for_label }}">Tipo de cliente</label>
+                        {{ form.perfil }}
+                        {% if form.perfil.errors %}<div class="Campo-error">{{ form.perfil.errors }}</div>{% endif %}
+                    </div>
+                    <div class="Campo">
+                        <label for="{{ form.tema_favorito.id_for_label }}">Tema favorito</label>
+                        {{ form.tema_favorito }}
+                        {% if form.tema_favorito.errors %}<div class="Campo-error">{{ form.tema_favorito.errors }}</div>{% endif %}
+                    </div>
+                </div>
+                <div class="Campos-dobles">
+                    <div class="Campo">
+                        <label for="{{ form.password.id_for_label }}">Contraseña</label>
+                        {{ form.password }}
+                        {% if form.password.errors %}<div class="Campo-error">{{ form.password.errors }}</div>{% endif %}
+                    </div>
+                    <div class="Campo">
+                        <label for="{{ form.password_2.id_for_label }}">Confirmar contraseña</label>
+                        {{ form.password_2 }}
+                        {% if form.password_2.errors %}<div class="Campo-error">{{ form.password_2.errors }}</div>{% endif %}
+                    </div>
+                </div>
+                <button type="submit" class="PBtn PBtn-amarillo Auth-enviar" style="margin-top: 8px;"><i class="fas fa-user-plus"></i> Crear cuenta</button>
+            </form>
+            <p class="Auth-pie">¿Ya tienes cuenta? <a href="{% url 'Login' %}">Inicia sesión</a></p>
+        </div>
+    </div>
+</section>
+{% endif %}
 {% endblock %}
 
 {% block js %}
     <script src="https://ajax.googleapis.com/ajax/libs/jquery/2.1.1/jquery.min.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/inputmask/inputmask.js"></script>
     <script src="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/jquery.inputmask.bundle.js"></script>
-    <link href="https://cdnjs.cloudflare.com/ajax/libs/jquery.inputmask/3.3.4/css/inputmask.min.css" rel="stylesheet"/>
     <script src="{% static 'Register.js' %}"></script>
 {% endblock js %}

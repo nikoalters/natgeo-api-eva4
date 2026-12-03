@@ -1,0 +1,33 @@
+/* Ajustes visuales del call center del cliente (Evaluación 4) */
+.CCSaludo {
+    width: calc(100% - 40px); max-width: 1264px; margin: 28px auto 0; padding: 26px 30px;
+    background: radial-gradient(circle at 90% 0%, rgba(255, 206, 0, .16), transparent 45%), var(--ng-negro);
+    color: #fff; border-radius: 14px; display: flex; justify-content: space-between; align-items: center; gap: 20px; flex-wrap: wrap;
+}
+.CCSaludo-sobre { color: var(--ng-amarillo); font-size: 12px; font-weight: 700; letter-spacing: 1.6px; text-transform: uppercase; }
+.CCSaludo h1 { font-family: "Poppins", sans-serif; font-size: 28px; margin: 4px 0; }
+.CCSaludo p:last-child { color: #c9c9c9; }
+.CCSaludo-botones { display: flex; gap: 10px; flex-wrap: wrap; }
+.CCSaludo-botones a { color: #fff; text-decoration: none; border: 1.5px solid #444; padding: 10px 16px; border-radius: 10px; font-weight: 600; font-size: 14px; }
+.CCSaludo-botones a:hover { border-color: var(--ng-amarillo); color: var(--ng-amarillo); }
+
+.InsPreguntas h2, #Titulo h2 { font-family: "Poppins", sans-serif; }
+.InsPreguntas label { font-weight: 700; font-size: 14px; }
+.InsPreguntas input[type=text], .InsPreguntas textarea, .InsPreguntas select {
+    border: 1.5px solid #dcdbd5 !important; border-radius: 10px !important; background: #fcfcfa; font-family: "DM Sans", sans-serif; font-size: 15px;
+}
+.InsPreguntas input[type=text], .InsPreguntas select { min-height: 46px; }
+.InsPreguntas input:focus, .InsPreguntas textarea:focus, .InsPreguntas select:focus {
+    outline: none; border-color: var(--ng-amarillo) !important; box-shadow: 0 0 0 4px rgba(255, 206, 0, .25); background: #fff;
+}
+.InsPreguntas input[type=submit] {
+    border-radius: 10px !important; font-family: "Poppins", sans-serif; font-weight: 600; font-size: 15px; height: 48px !important; width: 220px !important;
+}
+
+.Preguntas h1 { font-family: "Poppins", sans-serif; }
+.CCChips { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 6px; }
+.CCChip { font-size: 12px; font-weight: 700; padding: 3px 10px; border-radius: 20px; background: #ecebe5; color: #444; }
+.CCChip.estado-abierto { background: #fff3cd; color: #856404; }
+.CCChip.estado-en_proceso { background: #e8effd; color: #1d4ed8; }
+.CCChip.estado-resuelto { background: #d4edda; color: #155724; }
+.CCChip.estado-cerrado { background: #e2e3e5; color: #383d41; }

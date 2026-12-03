@@ -2,6 +2,7 @@
 {% load static %}
 {% block links%}
 <link rel="stylesheet" href="{% static 'inicio.css' %}">
+<link rel="stylesheet" href="{% static 'callcenter.css' %}?v=1">
 {% endblock %}
 <!DOCTYPE html>
 <html lang="en">
@@ -16,6 +17,17 @@
 <body>
     {% block content %}
     {% if user.id == id and user.admin == False and user.tecnico == False %}
+    <section class="CCSaludo">
+        <div>
+            <p class="CCSaludo-sobre">Tu centro de atención</p>
+            <h1>Hola, {{ user.nombre|default:user.usuario }}</h1>
+            <p>Escribe tu consulta y sigue sus respuestas desde el historial.</p>
+        </div>
+        <div class="CCSaludo-botones">
+            <a href="{% url 'documentales_lista' %}"><i class="fas fa-film"></i> Documentales</a>
+            <a href="{% url 'suscripcion' %}"><i class="fas fa-bolt"></i> Suscripción</a>
+        </div>
+    </section>
     <div class="MainTodo">
         <div class="MainPreguntar">
             <div class="InsPreguntas" id="formulario-pregunta">
@@ -111,9 +123,13 @@
             {% for pregunta in Preguntas %}
             <div class="Preguntas">
                 <a href="/Respuesta/{{ user.id }}/{{pregunta.idPregunta}}">
-                    <h1>Titulo: {{pregunta.Titulo}}</h1>
+                    <h1>{{pregunta.Titulo}}</h1>
                     <h4>{{pregunta.Fecha_creacion}}</h4>
-                    <p>Estado: {{ pregunta.get_Estado_display }} | Prioridad: {{ pregunta.get_Prioridad_display }} | Categoría: {{ pregunta.get_Categoria_display }}</p>
+                    <p class="CCChips">
+                        <span class="CCChip estado-{{ pregunta.Estado }}">{{ pregunta.get_Estado_display }}</span>
+                        <span class="CCChip">Prioridad {{ pregunta.get_Prioridad_display|lower }}</span>
+                        <span class="CCChip">{{ pregunta.get_Categoria_display }}</span>
+                    </p>
                 </a>
                 {% if pregunta.Documental %}
                 <p class="DocRelacionado"><i class="fas fa-film"></i> Documental:

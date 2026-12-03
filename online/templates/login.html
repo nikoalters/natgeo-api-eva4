@@ -1,36 +1,56 @@
 {% extends "componentes/header.html" %}
 {% load static %}
-{% block links%}
-<link rel="stylesheet" href="{% static 'login.css' %}">
+
+{% block title %}Iniciar sesión · NatGeo Call Center{% endblock %}
+
+{% block links %}
+<link rel="stylesheet" href="{% static 'portada.css' %}?v=2">
 {% endblock %}
-<!DOCTYPE html>
-<html lang="en">
 
-<head>
-    <meta charset="UTF-8">
-    <meta http-equiv="X-UA-Compatible" content="IE=edge">
-    
-    <meta name="viewport" content="width=device-width, initial-scale=1">
-    {% block title %} Login {% endblock %}
-</head>
+{% block content %}
+{% if user.is_authenticated %}
+<script>window.location.href = '/Inicio/{{ user.id }}/';</script>
+{% else %}
+<section class="Auth">
+    <div class="Auth-tarjeta">
+        <aside class="Auth-lado">
+            <img src="{% static 'img/portada-exploracion.svg' %}" alt="Ilustración de un explorador en la cima de una montaña">
+            <h2>Bienvenido de vuelta,<br><span>explorador.</span></h2>
+            <ul>
+                <li><i class="fas fa-headset"></i> Revisa tus consultas y respuestas</li>
+                <li><i class="fas fa-film"></i> Pregunta sobre cualquier documental</li>
+                <li><i class="fas fa-bolt"></i> Suscriptores con prioridad alta</li>
+            </ul>
+        </aside>
 
-<body>
-    {% block content %}
-    <div class="mainLogin">
-        {% if user.is_authenticated %}
-        <script>window.location.href = '/Inicio/{{ user.id }}';</script>
-        {% else %}
-        <h2>Iniciar sesión</h2>
-        <form id="Formulario" method="POST">
-            {{form}}
-            {% csrf_token %}
-            <input value="Iniciar Sesion" type="submit">
-        </form>
-        <p>¿Aun no tienes cuenta? <a href="/Register/">Registrate ya!</a></p>
-        {% endif %}
+        <div class="Auth-form">
+            <h1>Iniciar sesión</h1>
+            <p class="Auth-sub">Ingresa con tu usuario del call center.</p>
+
+            {% if form.non_field_errors %}
+            <div class="Auth-alerta"><i class="fas fa-exclamation-circle"></i> {{ form.non_field_errors.0 }}</div>
+            {% endif %}
+
+            <form id="Formulario" method="POST" novalidate>
+                {% csrf_token %}
+                <div class="Campo">
+                    <label for="{{ form.Usuario.id_for_label }}">Usuario</label>
+                    {{ form.Usuario }}
+                    {% if form.Usuario.errors %}<div class="Campo-error">{{ form.Usuario.errors }}</div>{% endif %}
+                </div>
+                <div class="Campo">
+                    <label for="{{ form.password.id_for_label }}">Contraseña</label>
+                    {{ form.password }}
+                    {% if form.password.errors %}<div class="Campo-error">{{ form.password.errors }}</div>{% endif %}
+                </div>
+                <label class="Auth-recordar" for="{{ form.remember_me.id_for_label }}">
+                    {{ form.remember_me }} Mantener la sesión iniciada
+                </label>
+                <button type="submit" class="PBtn PBtn-amarillo Auth-enviar"><i class="fas fa-sign-in-alt"></i> Iniciar sesión</button>
+            </form>
+            <p class="Auth-pie">¿Aún no tienes cuenta? <a href="{% url 'Register' %}">Regístrate gratis</a></p>
+        </div>
     </div>
-    {% endblock %}
-
-</body>
-
-</html>
+</section>
+{% endif %}
+{% endblock %}
