@@ -124,7 +124,7 @@ AUTH_PASSWORD_VALIDATORS = [
 
 # Idioma y zona horaria
 LANGUAGE_CODE = 'es-ES'
-TIME_ZONE = 'UTC'
+TIME_ZONE = 'America/Santiago'
 USE_I18N = True
 USE_TZ = True
 

@@ -38,7 +38,7 @@
             <dt>Orden de compra</dt><dd><code>{{ pago.orden_compra }}</code></dd>
             <dt>Plan</dt><dd>{{ pago.nombre_plan }}</dd>
             <dt>Monto</dt><dd class="Comprobante-monto">${{ pago.monto|clp }}</dd>
-            {% if pago.codigo_autorizacion %}<dt>Código de autorización</dt><dd><code>{{ pago.codigo_autorizacion }}</code></dd>{% endif %}
+            {% if pago.codigo_autorizacion and pago.estado == 'autorizado' %}<dt>Código de autorización</dt><dd><code>{{ pago.codigo_autorizacion }}</code></dd>{% endif %}
             {% if pago.ultimos_digitos %}<dt>Tarjeta</dt><dd>**** **** **** {{ pago.ultimos_digitos }}</dd>{% endif %}
             {% if pago.tipo_pago %}<dt>Tipo de pago</dt><dd>{{ pago.tipo_pago_nombre }}{% if pago.cuotas %} · {{ pago.cuotas }} cuotas{% endif %}</dd>{% endif %}
             <dt>Fecha</dt><dd>{{ pago.actualizado|date:"d-m-Y H:i" }}</dd>
