@@ -30,17 +30,28 @@ class Command(BaseCommand):
             crear_documentales_predeterminados()
             self.stdout.write(f'Catálogo cargado: {Documental.objects.count()} documentales.')
 
-        usuario = os.environ.get('ADMIN_USUARIO')
-        correo = os.environ.get('ADMIN_CORREO')
-        password = os.environ.get('ADMIN_PASSWORD')
+        usuario = (os.environ.get('ADMIN_USUARIO') or '').strip()
+        correo = (os.environ.get('ADMIN_CORREO') or '').strip()
+        password = (os.environ.get('ADMIN_PASSWORD') or '').strip()
         if usuario and correo and password:
-            if Usuario.objects.filter(usuario=usuario).exists():
-                self.stdout.write(f'El administrador "{usuario}" ya existe.')
-            else:
+            admin = (
+                Usuario.objects.filter(usuario=usuario).first()
+                or Usuario.objects.filter(correo=correo).first()
+            )
+            if admin is None:
                 Usuario.objects.create_superuser(correo=correo, usuario=usuario, password=password)
                 self.stdout.write(f'Administrador "{usuario}" creado.')
+            else:
+                # Mantiene el admin sincronizado con las variables de entorno
+                admin.usuario = usuario
+                admin.admin = admin.tecnico = admin.is_superuser = admin.activo = True
+                admin.set_password(password)
+                admin.save()
+                self.stdout.write(f'Administrador "{usuario}" actualizado.')
+        else:
+            self.stdout.write('ADMIN_USUARIO, ADMIN_CORREO o ADMIN_PASSWORD no definidos: no se creó el administrador.')
 
-        demo_password = os.environ.get('DEMO_PASSWORD')
+        demo_password = (os.environ.get('DEMO_PASSWORD') or '').strip()
         if demo_password:
             self.crear_demo(demo_password)
 

@@ -41,7 +41,7 @@ api/               EVALUACIÓN 4: API REST
   ├─ permissions.py    permisos (modelo y objeto con Guardian)
   ├─ signals.py        asigna permisos de Guardian al crear objetos
   ├─ templates/        guía, Swagger, ReDoc y API navegable con diseño NatGeo
-  ├─ tests.py          34 pruebas automáticas de la API
+  ├─ tests.py          35 pruebas automáticas de la API
   └─ management/commands/preparar_demo.py
 pagos/             EVALUACIÓN 4: integración Webpay Plus
   ├─ models.py         modelo Pago
@@ -70,7 +70,7 @@ python manage.py runserver 127.0.0.1:8001
 - Swagger: http://127.0.0.1:8001/api/docs/ · ReDoc: http://127.0.0.1:8001/api/redoc/
 - Admin de Django: http://127.0.0.1:8001/admin/
 
-Pruebas automáticas (65 en total: 31 de la Evaluación 3 + 34 de la API):
+Pruebas automáticas (66 en total: 31 de la Evaluación 3 + 35 de la API):
 
 ```powershell
 python manage.py test

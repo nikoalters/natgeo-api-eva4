@@ -392,3 +392,18 @@ class RetornoPrivadoTests(BaseAPITest):
         self.client.force_login(self.ana, backend='django.contrib.auth.backends.ModelBackend')
         resp = self.client.get(reverse('webpay_retorno'), {'TBK_ORDEN_COMPRA': orden, 'TBK_ID_SESION': 'x'})
         self.assertContains(resp, 'Pago aprobado')
+
+
+class PrepararAdminTests(APITestCase):
+    def test_admin_se_crea_y_se_sincroniza(self):
+        from django.core.management import call_command
+        env = {'ADMIN_USUARIO': ' jefe ', 'ADMIN_CORREO': 'jefe@example.com', 'ADMIN_PASSWORD': 'Clave-1\n'}
+        with mock.patch.dict('os.environ', env):
+            call_command('preparar_demo', verbosity=0)
+        jefe = Usuario.objects.get(usuario='jefe')
+        self.assertTrue(jefe.check_password('Clave-1') and jefe.admin)
+        with mock.patch.dict('os.environ', {**env, 'ADMIN_PASSWORD': 'Otra-clave-2'}):
+            call_command('preparar_demo', verbosity=0)
+        self.assertTrue(Usuario.objects.get(usuario='jefe').check_password('Otra-clave-2'))
+        r = self.client.post(reverse('token_obtain_pair'), {'usuario': 'jefe', 'password': 'Otra-clave-2'}, format='json')
+        self.assertEqual(r.status_code, 200)
