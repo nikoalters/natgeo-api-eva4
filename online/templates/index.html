@@ -30,7 +30,8 @@
         <p class="PHero-dev"><i class="fas fa-code"></i> ¿Eres desarrollador? Revisa nuestra <a href="{% url 'api_guia' %}">API REST</a>.</p>
     </div>
     <div class="PHero-imagen">
-        <img src="{% static 'img/portada-exploracion.svg' %}" alt="Ilustración de un explorador en la cima de una montaña">
+        <img src="https://images.unsplash.com/photo-1634040843188-5ca36cf26cc1?auto=format&fit=crop&w=1200&h=850&q=75" alt="Explorador en la cima de una montaña nevada">
+        <span class="PHero-credito">Foto: Unsplash</span>
     </div>
 </section>
 
@@ -82,7 +83,7 @@
         {% for doc in destacados %}
         <a class="PDoc" href="{% url 'documental_detalle' doc.id %}">
             <div class="PDoc-imagen">
-                {% if doc.imagen %}<img src="{{ doc.imagen.url }}" alt="{{ doc.titulo }}">{% else %}<i class="fas {{ doc.icono }}"></i>{% endif %}
+                {% if doc.foto_tarjeta %}<img src="{{ doc.foto_tarjeta }}" alt="{{ doc.titulo }}" loading="lazy">{% else %}<i class="fas {{ doc.icono }}"></i>{% endif %}
                 <span class="PDoc-tema">{{ doc.get_tema_display }}</span>
             </div>
             <div class="PDoc-cuerpo">
@@ -102,7 +103,7 @@
 <!-- Suscripción -->
 <section class="PSeccion">
     <div class="PSus">
-        <img src="{% static 'img/portada-oceano.svg' %}" alt="Ilustración de una ballena en el océano">
+        <div class="PSus-foto"><img src="https://images.unsplash.com/photo-1568430462989-44163eb1752f?auto=format&fit=crop&w=900&h=900&q=75" alt="Ballena jorobada saltando sobre el océano"></div>
         <div class="PSus-texto">
             <p class="PSobre">Suscripción Explorador</p>
             <h2 class="PTitulo">Te atendemos primero</h2>

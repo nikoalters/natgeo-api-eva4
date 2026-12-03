@@ -40,9 +40,12 @@
             <div class="Portada">
                 {% if doc.imagen %}
                 <img src="{{ doc.imagen.url }}" alt="{{ doc.titulo }}">
+                {% elif doc.foto_tarjeta %}
+                <img src="{{ doc.foto_tarjeta }}" alt="{{ doc.titulo }}" loading="lazy">
                 {% else %}
                 <i class="fas {{ doc.icono }}"></i>
                 {% endif %}
+                <span class="PortadaTema"><i class="fas {{ doc.icono }}"></i> {{ doc.get_tema_display }}</span>
             </div>
             <div class="TarjetaTexto">
                 <h2>{{ doc.titulo }}</h2>
@@ -55,5 +58,6 @@
         <p>No se encontraron documentales con esos filtros.</p>
         {% endfor %}
     </div>
+    <p class="CreditoFotos"><i class="fas fa-camera"></i> Fotografías referenciales de <a href="https://unsplash.com" target="_blank" rel="noopener">Unsplash</a> (licencia libre).</p>
 </section>
 {% endblock %}
