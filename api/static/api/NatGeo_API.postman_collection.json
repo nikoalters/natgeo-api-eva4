@@ -2,12 +2,12 @@
   "info": {
     "name": "API National Geographic - Evaluación 4",
     "schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
-    "description": "Colección para Postman o Thunder Client. Cambie base_url por la URL de Render. Ejecute primero \"Login (obtener JWT)\": guarda el token automáticamente."
+    "description": "Colección para Postman o Thunder Client. base_url apunta a Render; para probar en local cámbiela a http://127.0.0.1:8001. Ejecute primero \"Login (obtener JWT)\": guarda el token automáticamente."
   },
   "variable": [
     {
       "key": "base_url",
-      "value": "http://127.0.0.1:8001"
+      "value": "https://natgeo-api-eva4.onrender.com"
     },
     {
       "key": "access",

@@ -14,7 +14,7 @@ Esta entrega continúa el proyecto de la Evaluación 3 (catálogo de documentale
 | Deploy en Render | `build.sh`, WhiteNoise, Gunicorn, PostgreSQL con `dj-database-url` (PPT 4) |
 | Documentación | Guía visual en `/api/guia/`, Swagger en `/api/docs/`, ReDoc en `/api/redoc/`, este archivo y colección de Postman |
 
-**URL en Render:** `https://<su-servicio>.onrender.com` *(completar después del deploy)*
+**URL en Render:** https://natgeo-api-eva4.onrender.com · Guía de la API: https://natgeo-api-eva4.onrender.com/api/guia/
 
 ---
 
